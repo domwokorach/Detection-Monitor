@@ -373,6 +373,14 @@ npm test
 npm run build
 ```
 
+Browser smoke tests (Playwright, demo mode, no backend needed):
+
+```bash
+cd frontend
+npx playwright install chromium   # first run only
+npm run test:e2e
+```
+
 Component library (React Testing Library) and the Vue build:
 
 ```bash
