@@ -1,10 +1,18 @@
 import '@testing-library/jest-dom/vitest'
 import { afterAll, afterEach, beforeAll, vi } from 'vitest'
-import { cleanup } from '@testing-library/react'
+import { cleanup, configure } from '@testing-library/react'
 import { server } from './server'
 
+// The in-memory demo backend simulates 150-400 ms of latency per call.
+configure({ asyncUtilTimeout: 4000 })
+
 // jsdom lacks these browser APIs that Radix, Recharts, d3 and the sidebar rely on.
-class ResizeObserverStub { observe() {} unobserve() {} disconnect() {} }
+// observe() reports a fixed 600x400 box once, so size-dependent charts and maps render.
+class ResizeObserverStub {
+  constructor(private cb: ResizeObserverCallback) {}
+  observe(target: Element) { queueMicrotask(() => this.cb([{ target, contentRect: { width: 600, height: 400, top: 0, left: 0, right: 600, bottom: 400, x: 0, y: 0, toJSON() {} } } as ResizeObserverEntry], this as unknown as ResizeObserver)) }
+  unobserve() {} disconnect() {}
+}
 vi.stubGlobal('ResizeObserver', ResizeObserverStub)
 window.matchMedia = window.matchMedia || ((query: string) => ({
   matches: false, media: query, onchange: null, addListener() {}, removeListener() {},
