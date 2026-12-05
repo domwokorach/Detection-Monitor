@@ -16,10 +16,15 @@ def main(path: str) -> int:
         "branches": percent(totals["covered_branches"], totals["num_branches"]),
     }
     failed = False
+    rows = ["### Backend coverage (Python, pytest-cov)", "", "| Metric | % | Minimum | Status |", "|---|---:|---:|:---|"]
     for name, value in metrics.items():
         ok = value >= MINIMUM
         failed |= not ok
         print(f"{'PASS' if ok else 'FAIL'}  {name}: {value:.2f}% (minimum {MINIMUM:.0f}%)")
+        rows.append(f"| {name} | {value:.2f} | {MINIMUM:.0f} | {'pass' if ok else 'FAIL'} |")
+    # Markdown copy for the CI job summary and the pull request comment.
+    with open("coverage-summary.md", "w") as out:
+        out.write("\n".join(rows) + "\n")
     return 1 if failed else 0
 
 

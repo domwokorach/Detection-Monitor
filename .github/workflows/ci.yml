@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   backend:
-    name: Backend (pytest)
+    name: Backend (lint, tests, coverage)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -33,6 +33,10 @@ jobs:
       - name: Enforce line and branch coverage (90% each)
         run: python scripts/check_coverage.py coverage.json | tee -a "$GITHUB_STEP_SUMMARY"
         working-directory: backend
+      - name: Job summary
+        if: always()
+        run: '[ -f coverage-summary.md ] && cat coverage-summary.md >> "$GITHUB_STEP_SUMMARY" || true'
+        working-directory: backend
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -40,41 +44,12 @@ jobs:
           path: |
             backend/coverage.xml
             backend/coverage.json
+            backend/coverage-summary.md
             backend/htmlcov
           retention-days: 14
 
-  web:
-    name: ${{ matrix.dir }}
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - dir: frontend
-            commands: npm run test:coverage && npm run build
-          - dir: packages/ui
-            commands: npm run typecheck && npm run test:coverage && npm run build
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-          cache: npm
-          cache-dependency-path: ${{ matrix.dir }}/package-lock.json
-      - run: npm ci --no-audit --no-fund
-        working-directory: ${{ matrix.dir }}
-      - run: ${{ matrix.commands }}
-        working-directory: ${{ matrix.dir }}
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: coverage-${{ strategy.job-index }}
-          path: ${{ matrix.dir }}/coverage
-          if-no-files-found: ignore
-          retention-days: 14
-
-  e2e:
-    name: E2E smoke (Playwright, demo mode)
+  frontend:
+    name: Frontend (lint, types, tests, coverage, build)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -87,17 +62,135 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci --no-audit --no-fund
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
+      - name: Lint (ESLint, including jsx-a11y)
+        run: npm run lint
+      - name: Type check
+        run: npm run typecheck
+      - name: Unit and component tests with coverage (90% statements, branches, functions and lines)
+        run: npm run test:coverage
+      - name: Coverage summary
+        if: always()
+        run: '[ -f coverage/coverage-summary.json ] && node scripts/coverage-summary.mjs | tee -a "$GITHUB_STEP_SUMMARY" || true'
+      - name: Production build
+        run: npm run build
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: playwright-report
+          name: frontend-coverage
+          path: |
+            frontend/coverage
+          retention-days: 14
+
+  ui-package:
+    name: UI package (types, tests, build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/ui
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: packages/ui/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck && npm run test:coverage && npm run build
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ui-package-coverage
+          path: packages/ui/coverage
+          if-no-files-found: ignore
+          retention-days: 14
+
+  e2e:
+    name: E2E (${{ matrix.project }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { project: chromium, browser: chromium }
+          - { project: firefox, browser: firefox }
+          - { project: webkit, browser: webkit }
+          - { project: mobile-chrome, browser: chromium }
+          - { project: mobile-safari, browser: webkit }
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Install browser and operating-system dependencies
+        run: npx playwright install --with-deps ${{ matrix.browser }}
+      # Accessibility has its own required check below; everything else runs on every browser and device project.
+      - name: Playwright (${{ matrix.project }})
+        run: npx playwright test --project=${{ matrix.project }} --grep-invert @a11y
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-${{ matrix.project }}
           path: |
             frontend/playwright-report
             frontend/test-results
           if-no-files-found: ignore
           retention-days: 14
+
+  accessibility:
+    name: Accessibility (axe-core, ${{ matrix.project }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [chromium, mobile-chrome]
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      # Fails on any critical or serious axe violation (WCAG 2.0/2.1/2.2 A and AA rules). Moderate and minor findings are
+      # attached to the HTML report. Automated checks do not replace the manual review in docs/accessibility.md.
+      - name: axe-core against every page, both themes and the dialogs
+        run: npx playwright test --project=${{ matrix.project }} --grep @a11y
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: accessibility-${{ matrix.project }}
+          path: |
+            frontend/playwright-report
+            frontend/test-results
+          if-no-files-found: ignore
+          retention-days: 14
+
+  docker:
+    name: Docker images build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        context: [backend, frontend]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: ${{ matrix.context }}
+          push: false
+          cache-from: type=gha,scope=ci-${{ matrix.context }}
+          cache-to: type=gha,mode=max,scope=ci-${{ matrix.context }}
 
   compose:
     name: Compose file is valid
@@ -105,3 +198,75 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: cp .env.example .env && docker compose config --quiet
+
+  coverage-comment:
+    name: Coverage summary comment
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    needs: [backend, frontend]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: "*-coverage"
+          path: reports
+      - name: Post or update the coverage comment
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs')
+            const read = p => (fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : '_not available_\n')
+            const marker = '<!-- coverage-summary -->'
+            const body = `${marker}\n## Coverage\n\n${read('reports/frontend-coverage/coverage-summary.md')}\n${read('reports/backend-coverage/coverage-summary.md')}\nFull HTML reports are attached to this run as the \`frontend-coverage\` and \`backend-coverage\` artifacts.\n`
+            const { owner, repo } = context.repo
+            const issue_number = context.payload.pull_request.number
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number })
+            const existing = comments.find(c => c.body?.startsWith(marker))
+            if (existing) await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body })
+            else await github.rest.issues.createComment({ owner, repo, issue_number, body })
+
+  badges:
+    name: Update coverage badges
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    needs: [backend, frontend]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: badges
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: "*-coverage"
+          path: reports
+      - name: Write shields.io endpoint files from the measured totals
+        run: |
+          node - <<'JS'
+          const fs = require('fs')
+          const badge = (label, pct) => ({ schemaVersion: 1, label, message: `${pct.toFixed(1)}%`, color: pct >= 90 ? 'brightgreen' : pct >= 80 ? 'yellow' : 'red' })
+          const fe = JSON.parse(fs.readFileSync('reports/frontend-coverage/coverage/coverage-summary.json')).total
+          const be = JSON.parse(fs.readFileSync('reports/backend-coverage/coverage.json')).totals
+          fs.writeFileSync('frontend-coverage.json', JSON.stringify(badge('frontend coverage (lines)', fe.lines.pct)))
+          fs.writeFileSync('frontend-branches.json', JSON.stringify(badge('frontend branches', fe.branches.pct)))
+          fs.writeFileSync('backend-coverage.json', JSON.stringify(badge('backend coverage (lines)', be.covered_lines / be.num_statements * 100)))
+          JS
+      - name: Commit changed badges
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || (git commit -m "chore: update coverage badges for ${GITHUB_SHA::7}" && git push)
+
+  ci:
+    name: CI passed
+    if: always()
+    needs: [backend, frontend, ui-package, e2e, accessibility, docker, compose]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every job to have succeeded
+        run: |
+          echo '${{ toJSON(needs) }}'
+          if echo '${{ toJSON(needs) }}' | grep -Eq '"result": "(failure|cancelled|skipped)"'; then exit 1; fi

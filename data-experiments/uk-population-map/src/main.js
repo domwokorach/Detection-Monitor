@@ -86,7 +86,7 @@ async function boot() {
       const g = d3.select(this), r = rs[i], base = h - 5;
       g.select('circle').attr('cx', cx).attr('cy', base - r).attr('r', r).attr('class', 'legend__c');
       g.select('line').attr('x1', cx).attr('y1', base - 2 * r).attr('x2', cx + Math.max(...rs) + 24).attr('y2', base - 2 * r).attr('class', 'legend__l');
-      g.select('text').attr('x', cx + Math.max(...rs) + 30).attr('y', base - 2 * r + 4).attr('class', 'legend__t').text(`${d3.format('.1s')(v).replace('1.0M', '1M')} people`.replace('100k', '100k'));
+      g.select('text').attr('x', cx + Math.max(...rs) + 30).attr('y', base - 2 * r + 4).attr('class', 'legend__t').text(`${d3.format('.1s')(v).replace('1.0M', '1M')} people`);
     });
   }
   map.on('zoom', renderLegend);
