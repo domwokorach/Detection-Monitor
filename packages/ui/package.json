@@ -26,7 +26,8 @@
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "build": "npm run clean && tsc -p tsconfig.build.json && node -e \"require('fs').copyFileSync('src/styles.css','dist/styles.css')\"",
     "test": "vitest run",
-    "prepack": "npm run build"
+    "prepack": "npm run build",
+    "test:coverage": "vitest run --coverage"
   },
   "peerDependencies": {
     "react": "^18.2.0 || ^19.0.0",
@@ -37,11 +38,12 @@
     "@testing-library/user-event": "^14.6.1",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "@vitest/coverage-v8": "^5.1.2",
     "jsdom": "^26.1.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "typescript": "~5.7.3",
-    "vitest": "^3.2.7"
+    "vitest": "^5.1.2"
   },
   "repository": {
     "type": "git",
