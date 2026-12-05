@@ -106,7 +106,8 @@ jobs:
 
   e2e:
     name: E2E (${{ matrix.project }})
-    runs-on: ubuntu-latest
+    # Pinned: Playwright's browser builds and `--with-deps` package lists target specific Ubuntu releases.
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -144,7 +145,7 @@ jobs:
 
   accessibility:
     name: Accessibility (axe-core, ${{ matrix.project }})
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:

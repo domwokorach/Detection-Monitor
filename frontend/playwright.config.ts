@@ -14,7 +14,7 @@ export default defineConfig({
   workers: CI ? 2 : undefined,
   reporter: CI ? [['github'], ['html', { open: 'never' }], ['json', { outputFile: 'playwright-report/results.json' }]] : 'list',
   expect: { timeout: 10_000 },
-  use: { baseURL: 'http://localhost:5173', trace: 'on-first-retry', screenshot: 'only-on-failure', video: 'retain-on-failure' },
+  use: { baseURL: 'http://localhost:5173', trace: 'on-first-retry', screenshot: 'only-on-failure', video: 'on-first-retry' },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
     { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
