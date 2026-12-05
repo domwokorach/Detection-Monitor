@@ -1,6 +1,6 @@
 # Copyright and Attribution
 
-> **Ownership is unconfirmed.** This document records what the repository shows and what still needs the project owner's confirmation. Placeholders in `<angle brackets>` must be completed by the owner. No copyright owner has been invented.
+> **Ownership.** The original code and documentation are copyright Dominic Wokorach Olanya and released under the [MIT Licence](LICENSE). Logo artwork provenance and the owner contact address are still unconfirmed, and placeholders in `<angle brackets>` below remain to be completed.
 
 ## Application name and attribution
 
@@ -8,9 +8,9 @@
 |---|---|
 | Application name | **Detection Monitor** |
 | Earlier internal names | "Sentinel" (renamed throughout; no longer used in the code) |
-| Copyright notice (to be completed) | `Copyright © <year> <copyright holder: requires confirmation>. All rights reserved.` |
+| Copyright notice | `Copyright (c) 2026 Dominic Wokorach Olanya`, code and documentation under the [MIT Licence](LICENSE) |
 | Repository owner shown in version control | A Git user is configured on the development machine, but this is **not** treated as a statement of legal ownership |
-| Licence | None chosen: see [LICENSE.md](LICENSE.md) |
+| Licence | MIT for original code and documentation. Artwork and third-party material excluded: see [LICENSE.md](LICENSE.md) |
 
 "Detection Monitor" is used here as a project name. No trade mark registration is claimed or has been checked.
 
@@ -18,10 +18,10 @@
 
 | Work | Ownership status |
 |---|---|
-| Back-end code (`backend/`) | Original project work. Holder `<to be confirmed>`. If AI coding assistance was used, confirm the owner's position under applicable law and the assistant provider's terms |
-| Front-end code (`frontend/`, `frontend-vue/`) | Original project work, built on third-party libraries (below). Holder `<to be confirmed>` |
-| Design system ([DESIGN.md](DESIGN.md)): palette, layout, copy | Original project work. Holder `<to be confirmed>` |
-| Documentation (this set of Markdown files) | Original project work. Holder `<to be confirmed>` |
+| Back-end code (`backend/`) | Original project work. Holder: Dominic Wokorach Olanya. If AI coding assistance was used, confirm the owner's position under applicable law and the assistant provider's terms |
+| Front-end code (`frontend/`, `frontend-vue/`) | Original project work, built on third-party libraries (below). Holder: Dominic Wokorach Olanya |
+| Design system ([DESIGN.md](DESIGN.md)): palette, layout, copy | Original project work. Holder: Dominic Wokorach Olanya |
+| Documentation (this set of Markdown files) | Original project work. Holder: Dominic Wokorach Olanya |
 | Synthetic data (accounts, transactions, addresses, IPs) | Fictional, created for the demo. IP addresses use documentation ranges; company and person names are fictional, and any resemblance to real entities is coincidental |
 | `uk-population-map/`, `uk-cities-inequality/` | Original scripts plus third-party data (see Data below) |
 
@@ -29,7 +29,7 @@
 
 `docs/images/dashboard-overview.png` and `docs/images/login-screen.png` are captures of the running Detection Monitor interface, supplied by the project owner and reproduced **unmodified**. They contain:
 
-- the application's own interface (holder `<to be confirmed>`),
+- the application's own interface (holder: Dominic Wokorach Olanya),
 - simulated demo data, which does not describe real people or transactions,
 - the sample user "Morgan Admin" / `admin@demo.local`, a fictional demo identity,
 - map shapes derived from ONS boundary data, and
