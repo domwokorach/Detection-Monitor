@@ -17,14 +17,14 @@ Every layer is tested automatically on each pull request and push to `master`. T
 
 Thresholds (enforced by Vitest in `frontend/vite.config.ts` and re-checked in CI): **90% statements, branches, functions and lines**. Reports are written as a terminal summary, `coverage/index.html`, `coverage/lcov.info`, `coverage/coverage-final.json` and `coverage/coverage-summary.json`.
 
-Measured on the release commit:
+Measured on the release commit (583 tests in 51 files):
 
 | Metric | Result |
 |---|---:|
-| Statements | 97.6% |
-| Branches | 92.3% |
-| Functions | 96.4% |
-| Lines | 98.4% |
+| Statements | 98.1% |
+| Branches | 93.4% |
+| Functions | 97.0% |
+| Lines | 98.9% |
 
 ### What is excluded, and why
 
