@@ -5,7 +5,7 @@ All notable changes are recorded here. The format follows [Keep a Changelog](htt
 ## [Unreleased]
 
 ### Added
-- `CONTRIBUTING.md`, `CHANGELOG.md`, `.editorconfig`, Dependabot configuration and `docs/architecture.md`.
+- `CONTRIBUTING.md`, `CHANGELOG.md`, `.editorconfig`, Dependabot configuration (monthly, grouped minor/patch updates, 3 open PRs per ecosystem, no automatic major bumps) and `docs/architecture.md`.
 - Ruff lint step (errors and pyflakes) for the backend, in CI and `backend/pyproject.toml`.
 
 ### Changed
