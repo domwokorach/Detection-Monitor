@@ -20,8 +20,13 @@ python scripts/check_coverage.py coverage.json   # 90% lines and branches
 ruff check app tests
 
 # Frontend (Node 22)
-cd frontend && npm ci && npm run test:coverage && npm run build
-npm run test:e2e                  # Playwright, demo mode, needs `npx playwright install chromium` once
+cd frontend && npm ci
+npm run lint && npm run typecheck
+npm run test:coverage             # 90% statements, branches, functions and lines
+npm run build
+npx playwright install --with-deps   # once
+npm run test:e2e                  # Chromium, Firefox, WebKit, Pixel 7, iPhone 14 (demo mode, no backend)
+npm run test:a11y                 # axe-core, fails on critical or serious violations
 
 # Component library
 cd packages/ui && npm ci && npm run typecheck && npm run test:coverage && npm run build
@@ -29,17 +34,18 @@ cd packages/ui && npm ci && npm run typecheck && npm run test:coverage && npm ru
 
 ## Workflow
 
-1. Branch from `master` (`feat/...`, `fix/...`, `docs/...`, `chore/...`).
-2. Keep changes focused; add or update tests for behaviour changes.
-3. Make sure the commands above pass. CI runs the same checks.
+1. Branch from `master` (`feat/...`, `fix/...`, `docs/...`, `chore/...`). `master` is protected: changes land through pull requests with every required check green and conversations resolved; direct pushes and force pushes are blocked.
+2. Keep changes focused; add or update tests for behaviour changes. Coverage must stay at or above 90% on all four frontend metrics and on backend lines and branches; do not lower thresholds or exclude files to make a number pass.
+3. Make sure the commands above pass. CI runs the same checks (see [docs/testing.md](docs/testing.md)).
 4. Open a pull request describing what changed and why. Add a line to [CHANGELOG.md](CHANGELOG.md) under *Unreleased*.
+5. Use [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `test:`, `docs:`, `chore:`; add `!` for breaking changes).
 
 ## Conventions
 
 - Backend: business logic in `backend/app/services/`, routers stay thin. Ruff must pass.
-- Frontend: TypeScript is `strict` with `noUnusedLocals`; `npm run build` is the type and unused-code gate.
+- Frontend: TypeScript is `strict` with `noUnusedLocals`; `npm run typecheck`, `npm run lint` (zero warnings, includes `jsx-a11y`) and `npm run build` are the gates.
+- Accessibility: new interactive UI needs an accessible name that contains its visible text, keyboard access and a visible focus state; run `npm run test:a11y` before opening the pull request.
 - Never commit secrets. `.env` files are git-ignored; add new variables to `.env.example` with placeholder values only.
-- Commit messages: short imperative summary line, optional body explaining why.
 
 ## Security
 

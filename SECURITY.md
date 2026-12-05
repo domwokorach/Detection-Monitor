@@ -24,10 +24,10 @@ This document describes the security controls that exist in Detection Monitor, t
 
 | Version | Supported |
 |---|---|
-| `main` branch (API version 1.0.0) | Yes, best effort |
-| Any other branch, fork or tag | No |
+| Latest `1.x` release and the `master` branch | Yes, best effort |
+| `0.x` pre-releases, other branches and forks | No |
 
-There are no tagged releases and no formal support commitment. Fixes land on `main`.
+There is no formal support commitment. Fixes land on `master` and ship in the next release.
 
 ## Reporting vulnerabilities
 
@@ -36,7 +36,7 @@ Please **do not** open a public issue for a suspected vulnerability.
 | Channel | Detail |
 |---|---|
 | Email | `security@example.invalid` **(PLACEHOLDER: requires configuration by the project owner)** |
-| GitHub | Use *private vulnerability reporting* under the repository's Security tab once the owner enables it **(requires configuration)** |
+| GitHub | **Private vulnerability reporting is enabled**: use *Report a vulnerability* under the repository's Security tab. This is the supported channel. |
 
 Include: affected component and file, steps to reproduce, impact, and any proof of concept. Do **not** include real personal or financial data, and do not attach live credentials.
 
@@ -138,7 +138,8 @@ Logged actions include ingestion, screening, alert creation, case review, eviden
 ## Dependency and vulnerability management
 
 - Back-end dependencies are bounded by major version in `backend/requirements.txt`; front-end dependencies are locked by `package-lock.json`.
-- There is no automated scanning configured in this repository. Recommended: enable Dependabot or Renovate, run `pip-audit` and `npm audit` in CI, scan container images, pin base images by digest, and review changes to lock files.
+- Automated scanning (all in this repository): **CodeQL** for Python and JavaScript/TypeScript, **dependency review** on pull requests (fails on high severity), **`pip-audit`** and **`npm audit --audit-level=high`** on every push and pull request, **Trivy** scans of the dependency tree and of both container images before publishing, and **Dependabot** version and security updates (monthly, grouped, no automatic major bumps). GitHub **secret scanning and push protection** are enabled on the repository. `.github/workflows/security.yml` and `publish-packages.yml` define these; third-party actions are pinned (security-sensitive ones by commit SHA).
+- Base images are tagged, not pinned by digest. Pinning by digest and reviewing lockfile changes remain recommended.
 - Front-end packages are released frequently; review upgrades rather than accepting them blindly.
 
 ## Known limitations

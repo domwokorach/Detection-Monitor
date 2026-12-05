@@ -22,7 +22,13 @@ Event-time rule screening, analyst case management and a tamper-evident audit tr
 
 <br />
 
-[![CI](https://github.com/domwokorach/Detection-Monitor/actions/workflows/ci.yml/badge.svg)](https://github.com/domwokorach/Detection-Monitor/actions/workflows/ci.yml)
+[![CI](https://github.com/domwokorach/Detection-Monitor/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/domwokorach/Detection-Monitor/actions/workflows/ci.yml)
+[![Frontend coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdomwokorach%2FDetection-Monitor%2Fbadges%2Ffrontend-coverage.json)](docs/testing.md#frontend-coverage)
+[![Frontend branch coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdomwokorach%2FDetection-Monitor%2Fbadges%2Ffrontend-branches.json)](docs/testing.md#frontend-coverage)
+[![Backend coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdomwokorach%2FDetection-Monitor%2Fbadges%2Fbackend-coverage.json)](docs/testing.md)
+[![Release](https://img.shields.io/github/v/release/domwokorach/Detection-Monitor?display_name=tag&sort=semver)](https://github.com/domwokorach/Detection-Monitor/releases)
+[![Playwright: Chromium, Firefox, WebKit, mobile](https://img.shields.io/badge/e2e-chromium%20%7C%20firefox%20%7C%20webkit%20%7C%20mobile-45ba4b?logo=playwright&logoColor=white)](docs/testing.md#end-to-end-tests)
+[![Accessibility: axe-core, WCAG 2.2 AA rules](https://img.shields.io/badge/a11y-axe--core%20checks%20pass-blue)](docs/accessibility.md)
 [![Status: portfolio MVP](https://img.shields.io/badge/status-portfolio%20MVP-65B9EE)](docs/risk.md)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)](backend/Dockerfile)
 [![FastAPI](https://img.shields.io/badge/FastAPI-backend-009688?logo=fastapi&logoColor=white)](backend/requirements.txt)
@@ -360,44 +366,43 @@ The dashboard screenshot in this README was captured in demo mode. The seeded ba
 
 ## Testing
 
-Backend (166 test cases across ten files; they use isolated SQLite databases and mocked HTTP/Redis). CI enforces at least 90% line and 90% branch coverage; the last measured values were **97.7% lines/statements and 92.0% branches**:
+Full details, thresholds and the list of required CI checks are in [docs/testing.md](docs/testing.md). Accessibility is covered in [docs/accessibility.md](docs/accessibility.md).
+
+| Layer | Result on the release commit |
+|---|---|
+| Backend (pytest, 90% lines and branches enforced) | 166 tests; **97.7% lines/statements, 92.0% branches** |
+| Frontend unit and component tests (Vitest, React Testing Library, MSW; 90% on all four metrics enforced) | **__FE_TESTS__ tests across __FE_FILES__ files; statements __FE_S__%, branches __FE_B__%, functions __FE_F__%, lines __FE_L__%** |
+| Component library `packages/ui` (90% enforced) | 100% statements, lines and functions; 94% branches |
+| End to end (Playwright) | Chromium, Firefox, WebKit, Pixel 7 and iPhone 14: __E2E__ |
+| Accessibility (axe-core, WCAG 2.0/2.1/2.2 A and AA rules, zero critical or serious violations) | Sign-in page, all 15 pages, light and dark themes, modals; desktop and mobile |
+
+Coverage excludes only vendored shadcn/ui primitives (`src/components/ui`), type declarations and the tests themselves. See [docs/testing.md](docs/testing.md#what-is-excluded-and-why).
 
 ```bash
-cd backend
-python -m venv .venv && source .venv/bin/activate
+# Backend
+cd backend && python -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
 python -m pytest -q --cov --cov-report=json:coverage.json
 python scripts/check_coverage.py coverage.json   # fails below 90% lines or branches
-```
 
-Front-end unit tests (Vitest) and a type-checked production build:
-
-```bash
-cd frontend
-npm install
-npm run test:coverage
+# Frontend
+cd frontend && npm ci
+npm run lint && npm run typecheck
+npm run test:coverage                     # fails below 90% on any metric; HTML report in coverage/index.html
 npm run build
+
+# End to end and accessibility (demo mode, no backend needed)
+npx playwright install --with-deps        # first run only
+npm run test:e2e                          # chromium, firefox, webkit, mobile-chrome, mobile-safari
+npm run test:a11y                         # axe-core only
+
+# Component library
+cd packages/ui && npm ci && npm run typecheck && npm run test:coverage && npm run build
 ```
 
-Front-end coverage is reported honestly rather than filtered: the unit tests currently cover the pure logic modules only, and total coverage of `frontend/src` is about **6%** (excluding vendored shadcn primitives). CI enforces a ratchet at that floor so it cannot fall; raising it towards 90% needs component tests and is tracked in [CHANGELOG.md](CHANGELOG.md). `packages/ui` is enforced at 90% on all four metrics (measured 100% statements, lines and functions; 94% branches).
+Every push and pull request runs these through [`.github/workflows/ci.yml`](.github/workflows/ci.yml), and the checks are required before merging to `master`. Coverage tables are posted on pull requests and the HTML reports are uploaded as workflow artefacts. CodeQL, dependency review and `pip-audit`/`npm audit` run from [`.github/workflows/security.yml`](.github/workflows/security.yml).
 
-Browser smoke tests (Playwright, demo mode, no backend needed):
-
-```bash
-cd frontend
-npx playwright install chromium   # first run only
-npm run test:e2e
-```
-
-Component library (React Testing Library):
-
-```bash
-cd packages/ui && npm ci && npm test && npm run typecheck
-```
-
-All of the above run on every push and pull request via [`.github/workflows/ci.yml`](.github/workflows/ci.yml); coverage reports and the Playwright report are uploaded as workflow artefacts. CodeQL, dependency review and `pip-audit`/`npm audit` run from [`.github/workflows/security.yml`](.github/workflows/security.yml).
-
-SQLite tests do not cover PostgreSQL concurrency, Compose start-up or browser behaviour; verify those in an integration environment.
+SQLite tests do not cover PostgreSQL concurrency or Compose start-up; verify those in an integration environment. The end-to-end tests run against demo data and a stubbed API, not a live backend.
 
 ## GitHub Packages
 
@@ -467,6 +472,9 @@ Authentication uses Argon2-hashed passwords and signed, expiring, revocable JWTs
 | [LICENSE](LICENSE), [docs/licence-notes.md](docs/licence-notes.md) | Anyone reusing the code | MIT text and what it excludes |
 | [docs/copyright.md](docs/copyright.md) | Anyone reusing assets | Ownership and attribution |
 | [docs/architecture.md](docs/architecture.md) | Developers, reviewers | Components, data flow, design decisions |
+| [docs/testing.md](docs/testing.md) | Developers, reviewers | Test strategy, coverage, CI checks, branch protection |
+| [docs/accessibility.md](docs/accessibility.md) | Designers, developers, reviewers | WCAG 2.2 AA status, defects fixed, manual checks outstanding |
+| [docs/troubleshooting.md](docs/troubleshooting.md) | Developers, operators | Common setup, test and CI problems |
 | [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md) | Contributors | Workflow and release notes |
 
 ## Licence and Copyright
