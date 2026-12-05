@@ -68,8 +68,9 @@ export default function Transactions() {
   const clear = () => { setRange(undefined); setF({ min: '', max: '', country: 'all', risk: 'all', status: 'all', merchant: 'all' }); set({ search: '' }) }
   const loading = !loaded && !error
   const sortBy = (key: SortKey) => setSort(s => ({ key, dir: s.key === key ? (s.dir === 1 ? -1 : 1) : -1 }))
-  const SortHead = ({ k, children, className }: { k: SortKey; children: string; className?: string }) => (
-    <TableHead className={className} aria-sort={sort.key === k ? (sort.dir === 1 ? 'ascending' : 'descending') : 'none'}>
+  // A plain function, not a component: a component declared here would remount on every sort and drop keyboard focus.
+  const sortHead = (k: SortKey, children: string, className?: string) => (
+    <TableHead key={k} className={className} aria-sort={sort.key === k ? (sort.dir === 1 ? 'ascending' : 'descending') : 'none'}>
       <button className="inline-flex items-center gap-1 rounded outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring" onClick={() => sortBy(k)}>{children}{sort.key === k ? (sort.dir === 1 ? <ArrowUp className="size-3" /> : <ArrowDown className="size-3" />) : <ArrowUpDown className="size-3 opacity-50" />}</button>
     </TableHead>)
   const alertFor = (t: Transaction) => alerts.find(a => a.transaction_id === t.id)
@@ -101,7 +102,7 @@ export default function Transactions() {
           : !filtered.length ? <EmptyState icon={ReceiptText} title={transactions.length ? 'No transactions match these filters' : 'No transactions yet'} body={transactions.length ? 'Try widening the date range or clearing filters.' : 'Transactions ingested through POST /api/transactions appear here.'}>{active && <Button size="sm" variant="outline" onClick={clear}>Clear filters</Button>}</EmptyState>
           : (
             <Table>
-              <TableHeader><TableRow><TableHead>Merchant</TableHead><TableHead>Reference</TableHead><TableHead className="hidden md:table-cell">Account</TableHead><SortHead k="amount" className="text-right">Amount</SortHead><SortHead k="risk_score">Risk</SortHead><SortHead k="occurred_at" className="hidden lg:table-cell">When</SortHead><TableHead className="hidden sm:table-cell">Status</TableHead><TableHead className="w-10"><span className="sr-only">Actions</span></TableHead></TableRow></TableHeader>
+              <TableHeader><TableRow><TableHead>Merchant</TableHead><TableHead>Reference</TableHead><TableHead className="hidden md:table-cell">Account</TableHead>{sortHead('amount', 'Amount', 'text-right')}{sortHead('risk_score', 'Risk')}{sortHead('occurred_at', 'When', 'hidden lg:table-cell')}<TableHead className="hidden sm:table-cell">Status</TableHead><TableHead className="w-10"><span className="sr-only">Actions</span></TableHead></TableRow></TableHeader>
               <TableBody>{visible.map((t, i) => { const suspicious = t.risk_score >= 60; return (
                 <motion.tr key={t.id} initial={{ opacity: 0, y: fresh.has(t.id) ? -10 : 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.18, delay: Math.min(i, 10) * 0.02 }} tabIndex={0} aria-label={`${suspicious ? 'Suspicious transaction ' : 'Transaction '}${t.external_id} with ${t.counterparty}`}
                   className={`cursor-pointer border-b outline-none transition-colors duration-500 hover:bg-muted/50 focus-visible:bg-muted/50 ${fresh.has(t.id) ? 'bg-primary/10' : suspicious ? 'bg-sev-crit/[0.04]' : ''}`} onClick={() => setSelected(t)} onKeyDown={e => { if (e.key === 'Enter' && e.target === e.currentTarget) setSelected(t) }}>
