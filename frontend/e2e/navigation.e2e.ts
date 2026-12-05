@@ -27,8 +27,9 @@ test.describe('navigation', () => {
     }
   })
 
-  test('the skip link moves focus to the main content', async ({ page }) => {
-    await page.keyboard.press('Tab')
+  test('the skip link moves focus to the main content', async ({ page, browserName }) => {
+    // Safari leaves links out of the Tab order by default; Option+Tab is its documented way to reach them.
+    await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab')
     const skip = page.getByRole('link', { name: 'Skip to content' })
     await expect(skip).toBeFocused()
     await page.keyboard.press('Enter')

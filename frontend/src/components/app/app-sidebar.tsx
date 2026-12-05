@@ -1,5 +1,5 @@
 import { ArrowLeftRight, BellRing, ClipboardCheck, Eye, FileText, Scale, FolderOpen, Map as MapIcon, LayoutDashboard, ScrollText, Settings, SlidersHorizontal } from 'lucide-react'
-import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarMenu, SidebarMenuBadge, SidebarMenuButton, SidebarMenuItem, SidebarRail } from '@/components/ui/sidebar'
+import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarMenu, SidebarMenuBadge, SidebarMenuButton, SidebarMenuItem, SidebarRail, useSidebar } from '@/components/ui/sidebar'
 import { DetectionMonitorLogo } from '@/components/brand/DetectionMonitorLogo'
 import { navigate, useApp } from '@/store/app'
 import type { Page } from '@/types'
@@ -23,9 +23,11 @@ const ADMIN: { id: Page; label: string; icon: typeof LayoutDashboard }[] = [
 
 function Item({ id, label, icon: Icon, badge }: (typeof MAIN)[number] & { badge?: number }) {
   const { page } = useApp()
+  const { isMobile, setOpenMobile } = useSidebar()
   return (
     <SidebarMenuItem>
-      <SidebarMenuButton isActive={page === id} tooltip={label} onClick={() => navigate(id)} aria-current={page === id ? 'page' : undefined}
+      {/* On small screens the sidebar is a sheet: close it once a destination is chosen so the page is not left covered. */}
+      <SidebarMenuButton isActive={page === id} tooltip={label} onClick={() => { navigate(id); if (isMobile) setOpenMobile(false) }} aria-current={page === id ? 'page' : undefined}
         className="data-active:bg-primary/12 data-active:text-hl data-active:shadow-[inset_2px_0_0_var(--primary)]">
         <Icon aria-hidden="true" /><span>{label}</span>
       </SidebarMenuButton>
