@@ -22,7 +22,7 @@ Event-time rule screening, analyst case management and a tamper-evident audit tr
 [![PostgreSQL 16](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)](compose.yaml)
 [![Redis 7](https://img.shields.io/badge/Redis-7-DC382D?logo=redis&logoColor=white)](compose.yaml)
 [![Docker Compose](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)](compose.yaml)
-[![Licence: not yet chosen](https://img.shields.io/badge/licence-not%20yet%20chosen-lightgrey)](LICENSE.md)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
 
 Detection Monitor is a UK-focused transaction monitoring, AML analytics and investigation platform. It ingests payment events, screens them against configurable rules, raises risk-scored alerts, supports analyst case review, maps alert concentration across UK counties, and records every material action in a hash-linked audit trail.
 
@@ -457,11 +457,11 @@ Authentication uses Argon2-hashed passwords and signed, expiring, revocable JWTs
 | [RULE.md](RULE.md) | Analysts, developers | Detection rules and scoring |
 | [POLICY.md](POLICY.md) | Operators, reviewers | Privacy, retention, access, incident response |
 | [RISK.md](RISK.md) | Reviewers, owners | Risk register |
-| [LICENSE.md](LICENSE.md) | Anyone reusing the code | Licensing status |
+| [LICENSE](LICENSE), [LICENSE.md](LICENSE.md) | Anyone reusing the code | MIT text and what it excludes |
 | [COPYRIGHT.md](COPYRIGHT.md) | Anyone reusing assets | Ownership and attribution |
 
 ## Licence and Copyright
 
-**No open-source or public reuse licence has been granted yet.** Until the owner chooses one, all rights are reserved by default. See [LICENSE.md](LICENSE.md) and [COPYRIGHT.md](COPYRIGHT.md). Third-party components keep their own licences.
+The original source code and documentation are released under the [MIT Licence](LICENSE). The logo and shield artwork, screenshots, third-party components and data are **not** covered by it: see [LICENSE.md](LICENSE.md) and [COPYRIGHT.md](COPYRIGHT.md). Third-party components keep their own licences.
 
 Detection Monitor is not affiliated with, endorsed by or approved by the FCA, HM Government or any bank. Product and company names (TrueLayer, Logo.dev, merchant brands) belong to their respective owners.

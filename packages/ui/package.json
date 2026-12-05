@@ -53,7 +53,7 @@
     "url": "https://github.com/domwokorach/Detection-Monitor/issues"
   },
   "author": "domwokorach",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "publishConfig": {
     "registry": "https://npm.pkg.github.com",
     "access": "restricted"

@@ -21,7 +21,7 @@ export function DashboardFooter() {
           <DetectionMonitorMark size={22} />
           <div className="leading-tight">
             <p className="text-xs font-bold text-foreground">Detection Monitor</p>
-            <p className="text-[11px] text-muted-foreground">© {new Date().getFullYear()} Detection Monitor. All rights reserved.</p>
+            <p className="text-[11px] text-muted-foreground">© {new Date().getFullYear()} Detection Monitor. Released under the MIT licence.</p>
           </div>
         </div>
         <nav aria-label="Legal and support" className="-mx-2 lg:mx-0">
