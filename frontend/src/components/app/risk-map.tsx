@@ -82,7 +82,7 @@ export const RiskMap = forwardRef<RiskMapHandle, { locations: CountyRisk[]; unlo
     s.areas.filter(changed).interrupt('flash').attr('stroke', '#E6F6FF').attr('stroke-opacity', 1)
       .transition('flash').duration(dur(1600)).ease(d3.easeCubicOut).attr('stroke-opacity', 0.75).attr('stroke', '#16324D')
     setHover(h => (h ? { ...h, row: s.rows.find(r => r.code === h.row.code) ?? h.row } : h))
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [byCode, maxSusp, markerR])
 
   const zoomTo = useCallback((bounds: [[number, number], [number, number]], maxK = 16) => {

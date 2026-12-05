@@ -7,7 +7,6 @@ import CommandCenter from './command-center'
 
 beforeEach(() => vi.spyOn(console, 'error').mockImplementation(() => {}))
 const mount = async () => { await signInDemo('command'); return renderWithProviders(<CommandCenter />) }
-const kpi = (label: string) => screen.getByRole('button', { name: new RegExp(`^${label}:`) })
 
 describe('Command centre', () => {
   it('shows skeletons before data, and an error with retry when loading fails', () => {

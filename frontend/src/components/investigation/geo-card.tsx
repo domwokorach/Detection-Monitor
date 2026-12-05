@@ -99,7 +99,7 @@ export function GeoCard({ ip, points }: { ip: IpIntel | null; points: GeoPoint[]
     svg.call(zoomRef.current).on('dblclick.zoom', null)
     svg.call(zoomRef.current.transform, initial)
     return () => { svg.on('.zoom', null) }
-  }, [geo, width, ukPoints, county, hasCoords, external, g]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [geo, width, ukPoints, county, hasCoords, external, g])  
 
   const zoomBy = (f: number) => d3.select(svgRef.current!).transition().duration(reduced() ? 0 : 250).call(zoomRef.current.scaleBy, f)
   const reset = () => d3.select(svgRef.current!).transition().duration(reduced() ? 0 : 400).call(zoomRef.current.transform, d3.zoomIdentity)

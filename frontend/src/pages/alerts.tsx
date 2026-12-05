@@ -49,7 +49,7 @@ export default function Alerts() {
     const needle = q.trim().toLowerCase()
     const match = (a: (typeof alerts)[number]) => (sev === 'all' || riskLevel(a.risk_score) === sev) && (!needle || `${shortId(a.id)} ${a.transaction.counterparty} ${custRef(a.transaction.account_id)}`.toLowerCase().includes(needle))
     return alerts.filter(a => pass(a) && match(a)).sort((x, y) => (v(x) - v(y)) * sort.dir || PRIORITY[y.priority] - PRIORITY[x.priority])
-  }, [alerts, filter, sort, user, q, sev, accounts])
+  }, [alerts, filter, sort, user, q, sev, accounts]) // eslint-disable-line react-hooks/exhaustive-deps
   const sortBy = (key: SortKey) => setSort(s => ({ key, dir: s.key === key ? (s.dir === 1 ? -1 : 1) : -1 }))
   // A plain function, not a component: a component declared here would remount on every sort and drop keyboard focus.
   const head = (k: SortKey, children: string, className?: string) => (

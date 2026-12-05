@@ -7,7 +7,7 @@ import { vi } from 'vitest'
  * Tests drive the map through `mapControl.props` (the callbacks UKRiskMap registered) and assert on `mapControl.map` calls.
  */
 export const mapControl = {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+   
   props: null as any,
   zoom: 5,
   map: {
