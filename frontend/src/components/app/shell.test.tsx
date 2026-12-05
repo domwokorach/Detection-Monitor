@@ -161,6 +161,21 @@ describe('AppSidebar', () => {
   })
 })
 
+describe('AppSidebar on small screens', () => {
+  afterEach(() => vi.unstubAllGlobals())
+  it('opens as a sheet from the toggle and closes after a destination is chosen', async () => {
+    const user = userEvent.setup()
+    vi.stubGlobal('innerWidth', 500)
+    await signInDemo('command')
+    renderWithProviders(<><Topbar /><AppSidebar /></>)
+    await user.click(screen.getByRole('button', { name: 'Toggle sidebar' }))
+    const sheet = await screen.findByRole('dialog', { name: 'Sidebar' })
+    await user.click(within(sheet).getByRole('button', { name: 'Cases' }))
+    expect(getState().page).toBe('cases')
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Sidebar' })).not.toBeInTheDocument())
+  })
+})
+
 describe('DashboardFooter', () => {
   it('links the legal pages, marks the current one and states the licence', async () => {
     await signInDemo('privacy')

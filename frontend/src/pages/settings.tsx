@@ -36,7 +36,7 @@ export default function Settings() {
     <div>
       <PageHeader title="Settings" description="Theme, profile, notifications and integrations" />
       <Tabs value={settingsTab} onValueChange={v => set({ settingsTab: v })}>
-        <TabsList className="mb-3"><TabsTrigger value="profile">Profile</TabsTrigger><TabsTrigger value="appearance">Appearance</TabsTrigger><TabsTrigger value="notifications">Notifications</TabsTrigger><TabsTrigger value="security">Security</TabsTrigger><TabsTrigger value="integrations">Integrations</TabsTrigger></TabsList>
+        <TabsList className="mb-3 h-auto max-w-full flex-wrap justify-start"><TabsTrigger value="profile">Profile</TabsTrigger><TabsTrigger value="appearance">Appearance</TabsTrigger><TabsTrigger value="notifications">Notifications</TabsTrigger><TabsTrigger value="security">Security</TabsTrigger><TabsTrigger value="integrations">Integrations</TabsTrigger></TabsList>
 
         <TabsContent value="profile"><Card className="dash-card max-w-xl"><CardHeader><CardTitle className="text-[13px]">Profile</CardTitle><CardDescription>Your account on this workspace. Role permissions are enforced by the API.</CardDescription></CardHeader>
           <CardContent><FieldGroup className="gap-3">

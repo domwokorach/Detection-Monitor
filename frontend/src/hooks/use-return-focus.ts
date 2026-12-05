@@ -9,9 +9,12 @@ if (typeof document !== 'undefined') {
   }, true)
 }
 const currentOpener = () => {
-  const active = document.activeElement
-  if (active instanceof HTMLElement && active !== document.body) return active
-  return lastPressed?.isConnected ? lastPressed : null
+  const active = document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : null
+  const pressed = lastPressed?.isConnected ? lastPressed : null
+  // Safari focuses the nearest focusable ancestor (such as <main tabindex="-1">) instead of the pressed button, so the
+  // pressed control is the better opener whenever focus is on one of its ancestors.
+  if (pressed && (!active || active.contains(pressed))) return pressed
+  return active
 }
 
 /**
