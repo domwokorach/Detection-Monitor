@@ -60,6 +60,7 @@ Dependencies keep their own licences and copyright. The table lists the principa
 | Recharts, D3, topojson-client | Charts and maps | MIT / ISC / BSD-3-Clause |
 | Motion | Animation | MIT |
 | MapLibre GL, `react-map-gl` | Map rendering | BSD-3-Clause / MIT |
+| Vitest, Testing Library, MSW, Playwright, axe-core, ESLint | Test and lint tooling (dev dependencies, not shipped) | MIT / MPL-2.0 (axe-core) / Apache-2.0 |
 
 ### Fonts
 
@@ -98,3 +99,5 @@ TrueLayer is used only through its public sandbox API; TrueLayer's name and mark
 ## Reporting a copyright concern
 
 If you believe the repository includes your work without permission, contact `<owner contact: requires configuration>` with details, and the material will be reviewed and removed or credited as appropriate.
+
+**Licence audit (frontend production dependencies, December 2026):** 378 MIT, 59 ISC, 12 BSD-3-Clause, 7 BSD-2-Clause, 7 Apache-2.0, and a small number of BlueOak-1.0.0, 0BSD, Unlicense and dual-licensed packages. The only non-permissive entries are `lightningcss` (MPL-2.0, a build tool, file-level copyleft, not redistributed), the Geist font packages (OFL-1.1, fonts) and `caniuse-lite` (CC-BY-4.0, browser-support data used at build time). No GPL/AGPL/LGPL package was found in the front-end production tree. Re-run `npx license-checker-rseidelsohn --production --summary` before redistribution.
