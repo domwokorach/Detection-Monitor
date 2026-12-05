@@ -1,6 +1,5 @@
 """Watchlist hits: deduplicated analytics plus an authenticated live stream (Server-Sent Events)."""
 import asyncio
-import json
 from typing import Literal
 from fastapi import APIRouter, Depends, Query, Request
 from fastapi.concurrency import run_in_threadpool

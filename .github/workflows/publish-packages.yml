@@ -68,7 +68,7 @@ jobs:
           severity: HIGH,CRITICAL
           ignore-unfixed: true
           exit-code: "1"
-          skip-dirs: frontend-vue,uk-cities-inequality,uk-population-map,node_modules
+          skip-dirs: frontend-vue,data-experiments,node_modules
 
   publish:
     name: Publish ${{ matrix.package }}

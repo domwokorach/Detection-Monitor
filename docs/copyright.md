@@ -1,6 +1,6 @@
 # Copyright and Attribution
 
-> **Ownership.** The original code and documentation are copyright Dominic Wokorach Olanya and released under the [MIT Licence](LICENSE). Logo artwork provenance and the owner contact address are still unconfirmed, and placeholders in `<angle brackets>` below remain to be completed.
+> **Ownership.** The original code and documentation are copyright Dominic Wokorach Olanya and released under the [MIT Licence](../LICENSE). Logo artwork provenance and the owner contact address are still unconfirmed, and placeholders in `<angle brackets>` below remain to be completed.
 
 ## Application name and attribution
 
@@ -8,9 +8,9 @@
 |---|---|
 | Application name | **Detection Monitor** |
 | Earlier internal names | "Sentinel" (renamed throughout; no longer used in the code) |
-| Copyright notice | `Copyright (c) 2026 Dominic Wokorach Olanya`, code and documentation under the [MIT Licence](LICENSE) |
+| Copyright notice | `Copyright (c) 2026 Dominic Wokorach Olanya`, code and documentation under the [MIT Licence](../LICENSE) |
 | Repository owner shown in version control | A Git user is configured on the development machine, but this is **not** treated as a statement of legal ownership |
-| Licence | MIT for original code and documentation. Artwork and third-party material excluded: see [LICENSE.md](LICENSE.md) |
+| Licence | MIT for original code and documentation. Artwork and third-party material excluded: see [licence-notes.md](licence-notes.md) |
 
 "Detection Monitor" is used here as a project name. No trade mark registration is claimed or has been checked.
 
@@ -20,10 +20,10 @@
 |---|---|
 | Back-end code (`backend/`) | Original project work. Holder: Dominic Wokorach Olanya. If AI coding assistance was used, confirm the owner's position under applicable law and the assistant provider's terms |
 | Front-end code (`frontend/`, `frontend-vue/`) | Original project work, built on third-party libraries (below). Holder: Dominic Wokorach Olanya |
-| Design system ([DESIGN.md](DESIGN.md)): palette, layout, copy | Original project work. Holder: Dominic Wokorach Olanya |
+| Design system ([design.md](design.md)): palette, layout, copy | Original project work. Holder: Dominic Wokorach Olanya |
 | Documentation (this set of Markdown files) | Original project work. Holder: Dominic Wokorach Olanya |
 | Synthetic data (accounts, transactions, addresses, IPs) | Fictional, created for the demo. IP addresses use documentation ranges; company and person names are fictional, and any resemblance to real entities is coincidental |
-| `uk-population-map/`, `uk-cities-inequality/` | Original scripts plus third-party data (see Data below) |
+| `data-experiments/uk-population-map/`, `data-experiments/uk-cities-inequality/` | Original scripts plus third-party data (see Data below) |
 
 ## Screenshots
 
@@ -81,7 +81,7 @@ The dedicated risk-map page displays a basemap from **OpenFreeMap** using **Open
 
 OpenStreetMap data is available under the **Open Database Licence (ODbL)**; see openstreetmap.org/copyright. Check OpenFreeMap's current terms and acceptable-use limits before production traffic.
 
-Boundary files and statistics in `public/data`, `uk-population-map/` and `uk-cities-inequality/` derive from ONS and Nomis sources published under the **Open Government Licence v3.0**. Required wording on the map: "Boundaries: ONS, Open Government Licence v3.0 · Contains OS data © Crown copyright". Keep that attribution wherever the boundaries are shown.
+Boundary files and statistics in `public/data`, `data-experiments/uk-population-map/` and `data-experiments/uk-cities-inequality/` derive from ONS and Nomis sources published under the **Open Government Licence v3.0**. Required wording on the map: "Boundaries: ONS, Open Government Licence v3.0 · Contains OS data © Crown copyright". Keep that attribution wherever the boundaries are shown.
 
 ### Third-party merchant logos
 

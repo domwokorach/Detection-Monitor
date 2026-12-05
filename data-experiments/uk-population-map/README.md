@@ -5,7 +5,7 @@ Interactive D3.js bubble map of the estimated population of every UK local autho
 ## Run
 Browsers block `fetch` of local files, so serve the folder:
 ```bash
-cd uk-population-map && python3 -m http.server 8000   # open http://localhost:8000
+cd data-experiments/uk-population-map && python3 -m http.server 8000   # open http://localhost:8000
 ```
 D3 v7.9.0 and topojson-client 3.1.0 load from jsDelivr (pinned versions).
 
