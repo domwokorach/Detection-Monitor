@@ -23,7 +23,7 @@ Event-time rule screening, analyst case management and a tamper-evident audit tr
 <br />
 
 [![CI](https://github.com/domwokorach/Detection-Monitor/actions/workflows/ci.yml/badge.svg)](https://github.com/domwokorach/Detection-Monitor/actions/workflows/ci.yml)
-[![Status: portfolio MVP](https://img.shields.io/badge/status-portfolio%20MVP-65B9EE)](RISK.md)
+[![Status: portfolio MVP](https://img.shields.io/badge/status-portfolio%20MVP-65B9EE)](docs/risk.md)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)](backend/Dockerfile)
 [![FastAPI](https://img.shields.io/badge/FastAPI-backend-009688?logo=fastapi&logoColor=white)](backend/requirements.txt)
 [![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](frontend/package.json)
@@ -36,7 +36,7 @@ Event-time rule screening, analyst case management and a tamper-evident audit tr
 
 Detection Monitor is a UK-focused transaction monitoring, AML analytics and investigation platform. It ingests payment events, screens them against configurable rules, raises risk-scored alerts, supports analyst case review, maps alert concentration across UK counties, and records every material action in a hash-linked audit trail.
 
-> **Read this first.** Detection Monitor is a portfolio-grade **MVP**. All bundled data is synthetic. It is **not** production-certified, **not** approved or authorised by the FCA, and **not** affiliated with any UK government body. See [Demo Mode](#demo-mode) and [RISK.md](RISK.md).
+> **Read this first.** Detection Monitor is a portfolio-grade **MVP**. All bundled data is synthetic. It is **not** production-certified, **not** approved or authorised by the FCA, and **not** affiliated with any UK government body. See [Demo Mode](#demo-mode) and [docs/risk.md](docs/risk.md).
 
 ### Authentication Interface
 
@@ -91,7 +91,7 @@ The repository is organised as follows:
 | `frontend/` | Primary React + TypeScript analyst UI (served by Docker Compose) |
 | `frontend-vue/` | Vue 3 port of the UI, with an AML Command Center layout. **Not** part of Docker Compose. The dashboard screenshot above was captured from this variant |
 | `packages/ui/` | `@domwokorach/detection-monitor-ui`: small accessible React component library (risk badges, KPI cards, theme toggle) with its own tests |
-| `uk-population-map/`, `uk-cities-inequality/` | Supporting data-visualisation experiments and their ONS source data |
+| `data-experiments/uk-population-map/`, `data-experiments/uk-cities-inequality/` | Supporting data-visualisation experiments and their ONS source data |
 
 ## Features
 
@@ -114,7 +114,7 @@ Status key: **Implemented** = present in the code in this repository. **Demo-onl
 | TrueLayer open-banking import | Sandbox only | Admin-triggered import from the TrueLayer **sandbox**. No production banking connection |
 | Merchant logos (Logo.dev) | Optional | Shown only for analyst-verified counterparty → domain bindings |
 | "Analyst assistant" / AI Risk Intelligence panel | Implemented as deterministic text | Restates stored rule evidence. It is **not** a language model and does not produce independent risk assessments |
-| SSO / MFA, rate limiting, JWT rotation | Planned | See the hardening backlog in [RISK.md](RISK.md) |
+| SSO / MFA, rate limiting, JWT rotation | Planned | See the hardening backlog in [docs/risk.md](docs/risk.md) |
 | Sanctions/PEP data feeds, SAR/STR workflow | Planned | Not implemented |
 | Customers, Reports, Settings pages (Vue variant) | Placeholder | Render a placeholder screen in `frontend-vue/` |
 
@@ -125,7 +125,7 @@ Status key: **Implemented** = present in the code in this repository. **Demo-onl
 | AML Command Center dashboard (simulated demo data) | [`docs/images/dashboard-overview.png`](docs/images/dashboard-overview.png) |
 | Detection Monitor sign-in page | [`docs/images/login-screen.png`](docs/images/login-screen.png) |
 
-Both images are real captures of the running application and are reproduced unmodified. The dashboard figures (24 alerts, 160 monitored transactions, average risk score 66, and so on) come from the in-memory demo feed and carry no real-world meaning. See [COPYRIGHT.md](COPYRIGHT.md) for screenshot provenance.
+Both images are real captures of the running application and are reproduced unmodified. The dashboard figures (24 alerts, 160 monitored transactions, average risk score 66, and so on) come from the in-memory demo feed and carry no real-world meaning. See [docs/copyright.md](docs/copyright.md) for screenshot provenance.
 
 ## Technology Stack
 
@@ -207,7 +207,7 @@ The API commits a `Transaction`, its `OutboxEvent` and an ingestion audit event 
 
 Delivery is **at-least-once with idempotent screening effects**, not exactly-once. Events are retried up to five times, then marked terminal and the transaction is marked `FAILED` and audited.
 
-More detail: [DESIGN.md](DESIGN.md) (UI) and [RULE.md](RULE.md) (detection logic).
+More detail: [docs/design.md](docs/design.md) (UI) and [docs/rules.md](docs/rules.md) (detection logic).
 
 ## Getting Started
 
@@ -330,7 +330,7 @@ Four rule kinds are implemented. Seeded demo policies:
 | `HIGH_VELOCITY` | `VELOCITY` | ≥ 3 outgoing payments in 10 minutes, same account and currency | 45 |
 | `OUTFLOW_SPIKE` | `CUMULATIVE_AMOUNT` | Outgoing total ≥ 15,000 in 60 minutes, same account and currency | 35 |
 
-Scores add up and are capped at 100. The default alert threshold is **40**. Thresholds are per currency and are **not** FX-normalised. Full explanation: [RULE.md](RULE.md).
+Scores add up and are capped at 100. The default alert threshold is **40**. Thresholds are per currency and are **not** FX-normalised. Full explanation: [docs/rules.md](docs/rules.md).
 
 ## Transaction Monitoring
 
@@ -451,11 +451,11 @@ docker pull ghcr.io/domwokorach/detection-monitor-api@sha256:<digest>
 - The published web image is built without a Logo.dev publishable key. Rebuild locally with `--build-arg VITE_LOGO_DEV_PUBLISHABLE_KEY=...` if you want brand logos.
 - Packages are private until you change visibility under *Package settings*. Review the contents before making them public.
 
-> **Development only.** These images are a portfolio MVP built for evaluation with synthetic data. They are not production-certified, contain no real banking data, and the defaults in `compose.yaml` (for example `JWT_SECRET`) are placeholders you must replace. See [SECURITY.md](SECURITY.md) and [RISK.md](RISK.md).
+> **Development only.** These images are a portfolio MVP built for evaluation with synthetic data. They are not production-certified, contain no real banking data, and the defaults in `compose.yaml` (for example `JWT_SECRET`) are placeholders you must replace. See [SECURITY.md](SECURITY.md) and [docs/risk.md](docs/risk.md).
 
 ## Security
 
-Authentication uses Argon2-hashed passwords and signed, expiring, revocable JWTs. Authorisation is enforced server-side. See [SECURITY.md](SECURITY.md) for controls, limits, vulnerability reporting and a deployment checklist, and [RISK.md](RISK.md) for the risk register.
+Authentication uses Argon2-hashed passwords and signed, expiring, revocable JWTs. Authorisation is enforced server-side. See [SECURITY.md](SECURITY.md) for controls, limits, vulnerability reporting and a deployment checklist, and [docs/risk.md](docs/risk.md) for the risk register.
 
 ## Documentation Index
 
@@ -463,15 +463,17 @@ Authentication uses Argon2-hashed passwords and signed, expiring, revocable JWTs
 |---|---|---|
 | [README.md](README.md) | Everyone | This overview |
 | [SECURITY.md](SECURITY.md) | Security reviewers, operators | Controls, disclosure, deployment checklist |
-| [DESIGN.md](DESIGN.md) | Designers, front-end developers | Design system and UI conventions |
-| [RULE.md](RULE.md) | Analysts, developers | Detection rules and scoring |
-| [POLICY.md](POLICY.md) | Operators, reviewers | Privacy, retention, access, incident response |
-| [RISK.md](RISK.md) | Reviewers, owners | Risk register |
-| [LICENSE](LICENSE), [LICENSE.md](LICENSE.md) | Anyone reusing the code | MIT text and what it excludes |
-| [COPYRIGHT.md](COPYRIGHT.md) | Anyone reusing assets | Ownership and attribution |
+| [docs/design.md](docs/design.md) | Designers, front-end developers | Design system and UI conventions |
+| [docs/rules.md](docs/rules.md) | Analysts, developers | Detection rules and scoring |
+| [docs/policy.md](docs/policy.md) | Operators, reviewers | Privacy, retention, access, incident response |
+| [docs/risk.md](docs/risk.md) | Reviewers, owners | Risk register |
+| [LICENSE](LICENSE), [docs/licence-notes.md](docs/licence-notes.md) | Anyone reusing the code | MIT text and what it excludes |
+| [docs/copyright.md](docs/copyright.md) | Anyone reusing assets | Ownership and attribution |
+| [docs/architecture.md](docs/architecture.md) | Developers, reviewers | Components, data flow, design decisions |
+| [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md) | Contributors | Workflow and release notes |
 
 ## Licence and Copyright
 
-The original source code and documentation are released under the [MIT Licence](LICENSE). The logo and shield artwork, screenshots, third-party components and data are **not** covered by it: see [LICENSE.md](LICENSE.md) and [COPYRIGHT.md](COPYRIGHT.md). Third-party components keep their own licences.
+The original source code and documentation are released under the [MIT Licence](LICENSE). The logo and shield artwork, screenshots, third-party components and data are **not** covered by it: see [docs/licence-notes.md](docs/licence-notes.md) and [docs/copyright.md](docs/copyright.md). Third-party components keep their own licences.
 
 Detection Monitor is not affiliated with, endorsed by or approved by the FCA, HM Government or any bank. Product and company names (TrueLayer, Logo.dev, merchant brands) belong to their respective owners.

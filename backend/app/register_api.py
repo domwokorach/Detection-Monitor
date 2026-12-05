@@ -2,7 +2,7 @@
 import asyncio
 import json
 import os
-from datetime import date, datetime
+from datetime import date
 from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request

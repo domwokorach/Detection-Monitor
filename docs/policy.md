@@ -48,7 +48,7 @@ Processing real customer data through this platform would be personal-data proce
 - **Automated decision-making**: the platform scores and flags; humans review alerts. Operators must decide whether any downstream decision is solely automated and whether additional safeguards apply.
 - **Data subject rights**: access, rectification, erasure and objection requests need a process. The application has **no built-in tooling** for subject-access exports or erasure; hash-chained audit entries add complexity to erasure and must be considered in design.
 - **DPIA**: conduct a Data Protection Impact Assessment before processing real data.
-- **Security**: see [SECURITY.md](SECURITY.md); report notifiable breaches to the ICO within 72 hours where required.
+- **Security**: see [../SECURITY.md](../SECURITY.md); report notifiable breaches to the ICO within 72 hours where required.
 - **International transfers**: see third-party sharing below.
 - **Registration and accountability**: ICO fee, records of processing, and a DPO if required.
 
@@ -69,7 +69,7 @@ Deleting rows from a hash-chained log breaks verification. Any archive-and-prune
 
 ## Access management
 
-- Role model: `analyst` and `admin` ([SECURITY.md](SECURITY.md#authorisation-and-role-based-access-control)).
+- Role model: `analyst` and `admin` ([../SECURITY.md](../SECURITY.md#authorisation-and-role-based-access-control)).
 - Grant the **least privilege** needed; limit admin accounts; one account per person; no shared credentials.
 - Replace and remove demo accounts before any real use.
 - Review access at least `<quarterly: Operator to confirm>` and promptly on joiner, mover or leaver events. The platform has no user-management UI; this is a manual or database-level process.
@@ -131,20 +131,20 @@ An "incident" is any suspected or actual loss, exposure, corruption or unauthori
 
 | Phase | Actions |
 |---|---|
-| 1. Detect and report | Anyone who suspects an incident reports it at once to `<security contact: requires configuration>`. Vulnerabilities from outsiders follow [SECURITY.md](SECURITY.md#reporting-vulnerabilities) |
+| 1. Detect and report | Anyone who suspects an incident reports it at once to `<security contact: requires configuration>`. Vulnerabilities from outsiders follow [../SECURITY.md](../SECURITY.md#reporting-vulnerabilities) |
 | 2. Triage | Assign an incident lead; classify severity; start a time-stamped log |
 | 3. Contain | Revoke tokens (sign out affected users), rotate `JWT_SECRET` (invalidates all sessions), disable accounts, block network access, disable exports (`EXPORT_ROLES=`) |
 | 4. Preserve | Snapshot the database and logs; run `GET /api/audit/verify` and record the result; do not alter audit data |
 | 5. Eradicate and recover | Fix root cause, rotate every exposed secret, restore from a known-good backup if needed, verify integrity |
 | 6. Notify | Assess legal duties: ICO within 72 hours for notifiable personal-data breaches, affected individuals where required, and any regulatory or contractual notifications. Take legal advice |
-| 7. Review | Post-incident review, update controls and [RISK.md](RISK.md) |
+| 7. Review | Post-incident review, update controls and [risk.md](risk.md) |
 
 Rehearse this plan; contacts and on-call arrangements are **not** defined in this repository.
 
 ## Accessibility practices
 
 - Target: WCAG 2.2 AA for the interface. **This is a goal; no formal audit or conformance claim has been made.**
-- Practices in the design system ([DESIGN.md](DESIGN.md#accessibility)): colour never the only signal, text labels on severity, keyboard-operable controls using accessible primitives, visible focus, reduced-motion support, text alternatives for maps.
+- Practices in the design system ([design.md](design.md#accessibility)): colour never the only signal, text labels on severity, keyboard-operable controls using accessible primitives, visible focus, reduced-motion support, text alternatives for maps.
 - Known gaps: contrast has not been audited; map interaction relies on a keyboard alternative rather than full keyboard map navigation; screen-reader testing has not been recorded.
 - Report accessibility barriers to `<accessibility contact: requires configuration>`.
 

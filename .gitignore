@@ -12,3 +12,10 @@ dist/
 *.tsbuildinfo
 playwright-report/
 test-results/
+
+# Local tooling
+.venv/
+.ruff_cache/
+.DS_Store
+.idea/
+.vscode/

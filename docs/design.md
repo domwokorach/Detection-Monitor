@@ -20,11 +20,11 @@ The Detection Monitor interface is a dark-first, data-dense analyst workspace. T
 
 ## Visual references
 
-![Detection Monitor AML Command Center](docs/images/dashboard-overview.png)
+![Detection Monitor AML Command Center](images/dashboard-overview.png)
 
 *AML Command Center (simulated demo data): sidebar, top navigation, KPI row, map, donut, area chart, ranked locations and tables.*
 
-![Detection Monitor Sign In](docs/images/login-screen.png)
+![Detection Monitor Sign In](images/login-screen.png)
 
 *Sign-in: split layout with brand hero (shield artwork, headline, status chips) and a compact form.*
 
@@ -37,7 +37,7 @@ The Detection Monitor interface is a dark-first, data-dense analyst workspace. T
 | Strapline | Financial intelligence, detection and real-time transaction monitoring for UK banking workflows. |
 | Logo | Shield-and-padlock mark plus wordmark, implemented in `DetectionMonitorLogo.tsx` / `.vue`. Hero artwork: `public/images/detection-shield.png` |
 
-Ownership and licensing of the logo artwork is **unconfirmed**; see [COPYRIGHT.md](COPYRIGHT.md).
+Ownership and licensing of the logo artwork is **unconfirmed**; see [copyright.md](copyright.md).
 
 ## Colour
 
@@ -130,7 +130,7 @@ Style rules: no chart junk, thin 1 px gridlines in `--border`, axis text in `--m
 | High | `#F1A052` | ◆ | 60–79 |
 | Critical | `#E85D68` | ⬢ | 80 and above |
 
-Dashboard bands come from `frontend/src/lib/risk.ts`. Alert-queue and map bands are different and are documented in [RULE.md](RULE.md#score-bands-in-different-views): 60–69 Elevated, 70–84 High, 85–100 Critical. Always show the text label together with the colour and glyph.
+Dashboard bands come from `frontend/src/lib/risk.ts`. Alert-queue and map bands are different and are documented in [rules.md](rules.md#score-bands-in-different-views): 60–69 Elevated, 70–84 High, 85–100 Critical. Always show the text label together with the colour and glyph.
 
 ## Accessibility
 

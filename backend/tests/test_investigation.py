@@ -67,7 +67,7 @@ def test_factors_shared_ip_mismatch_and_linked(seeded):
     assert f['IP_COUNTRY_MISMATCH']['status'] == 'flagged'  # IP and destination are DE, but the account's home is GB
     assert f['HIGH_VALUE']['status'] == 'flagged'
     assert data['ip']['accounts_sharing'] == 2 and data['ip']['related_transactions'] >= 2
-    assert any('Same source IP' in l['reason'] for l in data['linked'])
+    assert any('Same source IP' in item['reason'] for item in data['linked'])
     assert all(p['risk_score'] >= 60 for p in data['related_points'])
 
 

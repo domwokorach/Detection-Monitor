@@ -9,7 +9,6 @@ Money definitions (GBP only; no FX rates are held, so other currencies are never
 """
 import csv
 import io
-import json
 import os
 import tempfile
 import threading

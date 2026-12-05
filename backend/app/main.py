@@ -6,7 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from .config import settings
 from .db import Base, engine, SessionLocal
 from .seed import seed_demo
-from . import models  # registers metadata
+from . import models  # noqa: F401  (registers ORM tables on the metadata)
 from .api import router
 from .register_api import router as register_router
 from .watchlist_api import router as watchlist_router

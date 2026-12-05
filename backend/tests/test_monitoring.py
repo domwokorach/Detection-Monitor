@@ -1,5 +1,4 @@
 from datetime import datetime, timedelta, timezone
-from decimal import Decimal
 from sqlalchemy import select, func
 from app.models import Transaction, Alert, RuleMatch, OutboxEvent, AuditEvent
 from app.services.screening import drain

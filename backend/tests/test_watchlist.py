@@ -33,7 +33,7 @@ def test_hits_are_deduplicated_and_totals_match_buckets(system):
 def test_two_watchlist_rules_on_one_transaction_count_once(system):
     client, maker, headers = system
     with maker() as db:
-        existing = db.scalar(select(RiskRule).where(RiskRule.kind == 'COUNTRY_WATCHLIST'))
+        db.scalar(select(RiskRule).where(RiskRule.kind == 'COUNTRY_WATCHLIST'))
         db.add(RiskRule(code='WATCH_SANCTIONS', name='Sanctions', kind='COUNTRY_WATCHLIST', weight=10,
                         config={'countries': ['ZZ'], 'list_type': 'SANCTIONS'}))
         db.commit()

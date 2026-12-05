@@ -138,7 +138,7 @@ The investigation workspace (`/api/alerts/{id}/investigation`) shows additional 
 | `SHARED_IP` | More than one account has transacted from the same source IP | |
 | `HIGH_VALUE` | Amount at or above the lowest enabled `AMOUNT_THRESHOLD` rule | `unavailable` if none is enabled |
 
-Factors report `flagged`, `clear` or `unavailable` (when data such as an IP is missing). IP geolocation is an estimate; see [RISK.md](RISK.md).
+Factors report `flagged`, `clear` or `unavailable` (when data such as an IP is missing). IP geolocation is an estimate; see [risk.md](risk.md).
 
 ## Rule activation, configuration and versioning
 
@@ -179,4 +179,4 @@ The dashboard KPI "Confirmed Suspicious" counts cases closed with disposition `S
 - Window rules use `occurred_at`; late-arriving transactions do **not** re-score earlier ones.
 - Thresholds are per currency and not FX-normalised.
 - No per-customer baselines, device fingerprinting, network analysis or machine learning.
-- Rules see only the data supplied; false positives and false negatives are expected ([RISK.md](RISK.md)).
+- Rules see only the data supplied; false positives and false negatives are expected ([risk.md](risk.md)).

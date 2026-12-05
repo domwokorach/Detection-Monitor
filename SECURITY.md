@@ -2,7 +2,7 @@
 
 This document describes the security controls that exist in Detection Monitor, their known limits, and how to report a vulnerability. It describes the code in this repository; it is **not** a security certification or audit report.
 
-> Detection Monitor is a portfolio-grade MVP running on synthetic data. It has not been independently penetration-tested and must not process real customer or payment data without the hardening listed in [RISK.md](RISK.md) and the [deployment checklist](#deployment-security-checklist) below.
+> Detection Monitor is a portfolio-grade MVP running on synthetic data. It has not been independently penetration-tested and must not process real customer or payment data without the hardening listed in [docs/risk.md](docs/risk.md) and the [deployment checklist](#deployment-security-checklist) below.
 
 ## Contents
 
@@ -80,7 +80,7 @@ Further server-side rules:
 - Investigation exports are limited by `EXPORT_ROLES` (default `admin,analyst`); denied attempts are audited as `INVESTIGATIONS_EXPORT_DENIED`.
 - Export jobs are visible only to their owner (other users get `404`, not `403`).
 
-Roles are stored as a string on the user record. There is no user-management UI or API; users are created by the demo seed. Least-privilege, joiner/mover/leaver processes and periodic access review remain an operator responsibility ([POLICY.md](POLICY.md)).
+Roles are stored as a string on the user record. There is no user-management UI or API; users are created by the demo seed. Least-privilege, joiner/mover/leaver processes and periodic access review remain an operator responsibility ([docs/policy.md](docs/policy.md)).
 
 ## API key handling and secret management
 
@@ -143,7 +143,7 @@ Logged actions include ingestion, screening, alert creation, case review, eviden
 
 ## Known limitations
 
-Already stated above and in [RISK.md](RISK.md): no MFA/SSO, no rate limiting, no CSRF/CSP/HSTS headers set by the application, HS256 symmetric signing with a single secret, no key rotation, no versioned migrations, mutable-database audit chain, CORS limited to a single configured origin, demonstration credentials in `.env.example`.
+Already stated above and in [docs/risk.md](docs/risk.md): no MFA/SSO, no rate limiting, no CSRF/CSP/HSTS headers set by the application, HS256 symmetric signing with a single secret, no key rotation, no versioned migrations, mutable-database audit chain, CORS limited to a single configured origin, demonstration credentials in `.env.example`.
 
 ## Deployment security checklist
 
@@ -161,4 +161,4 @@ Already stated above and in [RISK.md](RISK.md): no MFA/SSO, no rate limiting, no
 - [ ] Set `EXPORT_ROLES` to the minimum needed and place `EXPORT_DIR` on encrypted storage.
 - [ ] Use only TrueLayer **production** credentials under a proper agreement, or leave the integration unconfigured.
 - [ ] Enable dependency, container and secret scanning in CI.
-- [ ] Rehearse the incident process in [POLICY.md](POLICY.md#incident-response).
+- [ ] Rehearse the incident process in [docs/policy.md](docs/policy.md#incident-response).
