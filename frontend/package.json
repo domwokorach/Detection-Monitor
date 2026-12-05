@@ -9,7 +9,8 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview --host 0.0.0.0",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -55,8 +56,9 @@
     "@types/topojson-client": "^3.1.5",
     "@types/topojson-specification": "^1.0.5",
     "@vitejs/plugin-react": "^4.3.0",
+    "@vitest/coverage-v8": "^5.1.2",
     "typescript": "~5.7.3",
     "vite": "^6.0.0",
-    "vitest": "^3.2.7"
+    "vitest": "^5.1.2"
   }
 }

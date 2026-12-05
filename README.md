@@ -32,6 +32,7 @@ Event-time rule screening, analyst case management and a tamper-evident audit tr
 [![PostgreSQL 16](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)](compose.yaml)
 [![Redis 7](https://img.shields.io/badge/Redis-7-DC382D?logo=redis&logoColor=white)](compose.yaml)
 [![Docker Compose](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)](compose.yaml)
+[![Security](https://github.com/domwokorach/Detection-Monitor/actions/workflows/security.yml/badge.svg)](https://github.com/domwokorach/Detection-Monitor/actions/workflows/security.yml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
 
 Detection Monitor is a UK-focused transaction monitoring, AML analytics and investigation platform. It ingests payment events, screens them against configurable rules, raises risk-scored alerts, supports analyst case review, maps alert concentration across UK counties, and records every material action in a hash-linked audit trail.
@@ -365,13 +366,14 @@ The dashboard screenshot in this README was captured in demo mode. The seeded ba
 
 ## Testing
 
-Backend (76 test cases across six files; they use isolated SQLite databases and an in-memory stand-in for Redis):
+Backend (166 test cases across ten files; they use isolated SQLite databases and mocked HTTP/Redis). CI enforces at least 90% line and 90% branch coverage; the last measured values were **97.7% lines/statements and 92.0% branches**:
 
 ```bash
 cd backend
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
-python -m pytest -q
+python -m pytest -q --cov --cov-report=json:coverage.json
+python scripts/check_coverage.py coverage.json   # fails below 90% lines or branches
 ```
 
 Front-end unit tests (Vitest) and a type-checked production build:
@@ -379,9 +381,11 @@ Front-end unit tests (Vitest) and a type-checked production build:
 ```bash
 cd frontend
 npm install
-npm test
+npm run test:coverage
 npm run build
 ```
+
+Front-end coverage is reported honestly rather than filtered: the unit tests currently cover the pure logic modules only, and total coverage of `frontend/src` is about **6%** (excluding vendored shadcn primitives). CI enforces a ratchet at that floor so it cannot fall; raising it towards 90% needs component tests and is tracked in [CHANGELOG.md](CHANGELOG.md). `packages/ui` is enforced at 90% on all four metrics (measured 100% statements, lines and functions; 94% branches).
 
 Browser smoke tests (Playwright, demo mode, no backend needed):
 
@@ -398,7 +402,7 @@ cd packages/ui && npm ci && npm test && npm run typecheck
 cd frontend-vue && npm ci && npm run build   # vue-tsc type-check + production build
 ```
 
-All of the above run on every push and pull request via [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
+All of the above run on every push and pull request via [`.github/workflows/ci.yml`](.github/workflows/ci.yml); coverage reports and the Playwright report are uploaded as workflow artefacts. CodeQL, dependency review and `pip-audit`/`npm audit` run from [`.github/workflows/security.yml`](.github/workflows/security.yml).
 
 SQLite tests do not cover PostgreSQL concurrency, Compose start-up or browser behaviour; verify those in an integration environment.
 

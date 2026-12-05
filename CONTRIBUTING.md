@@ -15,15 +15,16 @@ Individual parts:
 # Backend (Python 3.12)
 cd backend && python -m venv .venv && . .venv/bin/activate
 pip install -r requirements-dev.txt
-python -m pytest -q
+python -m pytest -q --cov --cov-report=json:coverage.json
+python scripts/check_coverage.py coverage.json   # 90% lines and branches
 ruff check app tests
 
 # Frontend (Node 22)
-cd frontend && npm ci && npm test && npm run build
+cd frontend && npm ci && npm run test:coverage && npm run build
 npm run test:e2e                  # Playwright, demo mode, needs `npx playwright install chromium` once
 
 # Component library and Vue port
-cd packages/ui && npm ci && npm run typecheck && npm test && npm run build
+cd packages/ui && npm ci && npm run typecheck && npm run test:coverage && npm run build
 cd frontend-vue && npm ci && npm run build
 ```
 
