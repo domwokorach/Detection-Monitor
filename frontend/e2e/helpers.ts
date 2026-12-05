@@ -33,3 +33,11 @@ export async function goTo(page: Page, hash: string, title: string) {
 
 /** True on viewports narrow enough that the sidebar collapses into a sheet. */
 export const isMobile = (page: Page) => (page.viewportSize()?.width ?? 1280) < 768
+
+/** Waits for entrance animations to finish so colour contrast is measured on settled, fully opaque content. */
+export async function settle(page: Page) {
+  await page.waitForLoadState('networkidle')
+  await page.waitForFunction(() => document.getAnimations().every(a => a.playState !== 'running' || a.effect?.getTiming().iterations === Infinity))
+  // JS-driven (non-WAAPI) tweens: wait until the main region and sign-in card are fully opaque.
+  await page.waitForFunction(() => [...document.querySelectorAll('main, main > *, section')].every(e => Number(getComputedStyle(e).opacity) === 1))
+}

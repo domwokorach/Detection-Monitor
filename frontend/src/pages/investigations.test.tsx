@@ -63,7 +63,7 @@ describe('Investigations page (live)', () => {
     await waitFor(() => expect(requests.at(-1)!.get('severity')).toBe('critical'))
     await user.selectOptions(screen.getByLabelText('Filter by analyst'), 'Avery Analyst')
     await waitFor(() => expect(requests.at(-1)!.get('analyst_id')).toBe('u1'))
-    await user.click(screen.getByRole('button', { name: 'Select date range' }))
+    await user.click(screen.getByRole('button', { name: /^Select date range/ }))
     await user.click(await screen.findByRole('button', { name: 'Last 7 days' }))
     await waitFor(() => expect(requests.at(-1)!.get('start_date')).toMatch(/^\d{4}-\d{2}-\d{2}$/)); expect(requests.at(-1)!.get('end_date')).toMatch(/^\d{4}-/)
     await user.keyboard('{Escape}')

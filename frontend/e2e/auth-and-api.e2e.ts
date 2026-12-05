@@ -54,7 +54,7 @@ test.describe('live mode against a stubbed API', () => {
     await page.getByLabel('Password').fill('x')
     await page.getByRole('button', { name: 'Sign in', exact: true }).click()
     await expect(page.getByRole('heading', { name: 'Operational Overview' })).toBeVisible()
-    await page.getByRole('button', { name: /Account menu for/ }).click()
+    await page.getByRole('button', { name: /account menu$/i }).click()
     await page.getByRole('menuitem', { name: 'Sign Out' }).click()
     await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible()
     expect(loggedOut).toBe(true)

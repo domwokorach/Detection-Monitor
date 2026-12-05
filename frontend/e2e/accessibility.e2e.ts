@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page, type TestInfo } from '@playwright/test'
-import { enterDemo, goTo, PAGES } from './helpers'
+import { enterDemo, goTo, PAGES, settle } from './helpers'
 
 // Automated checks cover a subset of WCAG 2.2 AA. They do not replace manual keyboard and screen-reader testing
 // (see docs/accessibility.md), so a pass here is evidence, not a conformance claim.
@@ -22,6 +22,7 @@ test.describe('@a11y automated accessibility (axe-core, WCAG 2.2 AA tags)', () =
   test('sign-in page', async ({ page }, info) => {
     await page.goto('/')
     await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible()
+    await settle(page)
     await audit(page, info, 'login')
   })
 
@@ -29,7 +30,7 @@ test.describe('@a11y automated accessibility (axe-core, WCAG 2.2 AA tags)', () =
     test(`${p.hash} page (dark theme)`, async ({ page }, info) => {
       await enterDemo(page)
       await goTo(page, p.hash, p.title)
-      await page.waitForLoadState('networkidle')
+      await settle(page)
       await audit(page, info, `${p.hash}-dark`)
     })
   }
@@ -40,7 +41,7 @@ test.describe('@a11y automated accessibility (axe-core, WCAG 2.2 AA tags)', () =
       await enterDemo(page)
       await goTo(page, p.hash, p.title)
       await expect(page.locator('html')).not.toHaveClass(/dark/)
-      await page.waitForLoadState('networkidle')
+      await settle(page)
       await audit(page, info, `${p.hash}-light`)
     })
   }
@@ -48,9 +49,10 @@ test.describe('@a11y automated accessibility (axe-core, WCAG 2.2 AA tags)', () =
   test('alert review sheet (modal dialog)', async ({ page }, info) => {
     await enterDemo(page)
     await goTo(page, 'alerts', 'Suspicious Activity Review')
-    await page.getByRole('button', { name: /^Review alert/ }).first().click()
+    await page.getByRole('button', { name: /^Investigate alert/ }).first().click()
     const dialog = page.getByRole('dialog', { name: 'Alert investigation' })
     await expect(dialog.getByRole('form', { name: 'Review decision' })).toBeVisible()
+    await settle(page)
     await audit(page, info, 'alert-sheet')
   })
 
@@ -59,6 +61,7 @@ test.describe('@a11y automated accessibility (axe-core, WCAG 2.2 AA tags)', () =
     await goTo(page, 'rules', 'Risk Rules Engine')
     await page.getByRole('button', { name: 'New rule' }).click()
     await expect(page.getByRole('dialog', { name: 'Create risk rule' })).toBeVisible()
+    await settle(page)
     await audit(page, info, 'rule-dialog')
   })
 

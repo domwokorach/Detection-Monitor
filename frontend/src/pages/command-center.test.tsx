@@ -41,7 +41,7 @@ describe('Command centre', () => {
   it('lists the top risk locations and focuses one on the map', async () => {
     const user = userEvent.setup()
     await mount()
-    const loc = await screen.findAllByRole('button', { name: /^Show .* on the map: \d+ alerts$/ })
+    const loc = await screen.findAllByRole('button', { name: /, show on the map$/ })
     expect(loc.length).toBeGreaterThan(0); expect(loc.length).toBeLessThanOrEqual(7)
     await user.click(loc[0])
   })
@@ -49,7 +49,7 @@ describe('Command centre', () => {
     const user = userEvent.setup()
     await mount()
     expect(screen.getByText(/^last 7 days$/)).toBeInTheDocument()
-    await user.click(screen.getByRole('button', { name: 'Select date range' })); await user.click(await screen.findByRole('button', { name: 'Last 14 days' }))
+    await user.click(screen.getByRole('button', { name: /^Select date range/ })); await user.click(await screen.findByRole('button', { name: 'Last 14 days' }))
     await waitFor(() => expect(screen.getByText(/^last 14 days$/)).toBeInTheDocument())
     await user.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Clear' }))
     await waitFor(() => expect(screen.getByText(/^last 7 days$/)).toBeInTheDocument())

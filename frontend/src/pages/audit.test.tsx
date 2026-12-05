@@ -48,7 +48,7 @@ describe('Audit page', () => {
   it('filters by a date range preset', async () => {
     const user = userEvent.setup()
     await mount()
-    await user.click(screen.getByRole('button', { name: 'Select date range' }))
+    await user.click(screen.getByRole('button', { name: /^Select date range/ }))
     await user.click(await screen.findByRole('button', { name: 'Last 1 days' }))
     await waitFor(() => expect(screen.getByRole('button', { name: /Select date range/ }).textContent).not.toBe('Date range'))
     expect(screen.getAllByRole('button', { name: 'Clear' })[0]).toBeEnabled()

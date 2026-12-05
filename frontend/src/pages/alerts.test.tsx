@@ -80,7 +80,7 @@ describe('Alerts page', () => {
     await mount()
     await user.click(rows()[0]); expect(await screen.findByRole('dialog', { name: 'Alert investigation' })).toBeInTheDocument()
     await user.keyboard('{Escape}'); await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
-    await user.click(within(rows()[1]).getByRole('button', { name: /Review alert/ })); expect(await screen.findByRole('dialog')).toBeInTheDocument()
+    await user.click(within(rows()[1]).getByRole('button', { name: /Investigate alert/ })); expect(await screen.findByRole('dialog')).toBeInTheDocument()
     await user.keyboard('{Escape}'); await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
     fireEvent.keyDown(rows()[2], { key: 'a' }); expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     fireEvent.keyDown(rows()[2], { key: 'Enter' }); expect(await screen.findByRole('dialog')).toBeInTheDocument()

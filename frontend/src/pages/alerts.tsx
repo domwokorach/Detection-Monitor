@@ -87,7 +87,7 @@ export default function Alerts() {
                   <TableCell><Mono>{a.risk_score}</Mono></TableCell><TableCell><RiskBadge score={a.risk_score} showScore={false} /></TableCell>
                   <TableCell className="tech hidden whitespace-nowrap text-[11px] text-muted-foreground md:table-cell">{dateTime(a.created_at)}</TableCell><TableCell><StatusBadge status={a.status} /></TableCell>
                   <TableCell className="hidden text-[11px] text-muted-foreground xl:table-cell">{analyst(a.assigned_to)}</TableCell>
-                  <TableCell className="text-right"><Button size="xs" variant="outline" aria-label={`Review alert ${shortId(a.id)}`} onClick={e => { e.stopPropagation(); setOpen(a.id) }}><Icon icon={ViewIcon} size={12} />Investigate</Button></TableCell>
+                  <TableCell className="text-right"><Button size="xs" variant="outline" onClick={e => { e.stopPropagation(); setOpen(a.id) }}><Icon icon={ViewIcon} size={12} />Investigate{' '}<span className="sr-only">alert {shortId(a.id)}</span></Button></TableCell>
                 </motion.tr>) })}</TableBody>
             </Table>)}
       </Card>

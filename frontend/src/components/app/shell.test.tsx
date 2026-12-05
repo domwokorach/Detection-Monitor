@@ -178,7 +178,7 @@ describe('UserMenu', () => {
     const user = userEvent.setup()
     await signInDemo('command', 'analyst@demo.local')
     renderWithProviders(<UserMenu />)
-    const trigger = screen.getByRole('button', { name: 'Account menu for Avery Analyst' })
+    const trigger = screen.getByRole('button', { name: /Avery Analyst analyst@demo\.local account menu/ })
     await user.click(trigger); expect(await screen.findByText('Analyst', { selector: 'span.rounded-\\[5px\\]' })).toBeInTheDocument()
     await user.click(screen.getByRole('menuitem', { name: 'My Profile' })); expect(getState()).toMatchObject({ page: 'settings', settingsTab: 'profile' })
     await user.click(trigger); await user.click(await screen.findByRole('menuitem', { name: 'Account Settings' })); expect(getState().settingsTab).toBe('notifications')
@@ -190,9 +190,9 @@ describe('UserMenu', () => {
   it('shows the administrator label, initials and an avatar image when there is one', async () => {
     await signInDemo('command', 'admin@demo.local'); set({ user: { ...getState().user!, avatar_url: 'https://img.example/a.png', display_name: '' } })
     renderWithProviders(<UserMenu />)
-    expect(screen.getByRole('button', { name: /Account menu/ })).toHaveTextContent('?')
+    expect(screen.getByRole('button', { name: /account menu$/i })).toHaveTextContent('?')
     set({ user: { ...getState().user!, display_name: 'Morgan Admin Jr Extra', role: 'auditor' as never } })
-    await userEvent.click(screen.getByRole('button', { name: /Account menu/ })); expect(await screen.findByText('auditor')).toBeInTheDocument(); expect(screen.getAllByText('MA').length).toBeGreaterThan(0)
+    await userEvent.click(screen.getByRole('button', { name: /account menu$/i })); expect(await screen.findByText('auditor')).toBeInTheDocument(); expect(screen.getAllByText('MA').length).toBeGreaterThan(0)
   })
 })
 

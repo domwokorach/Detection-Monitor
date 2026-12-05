@@ -5,7 +5,7 @@ test.describe('detection and investigation journey', () => {
   test.beforeEach(async ({ page }) => { await enterDemo(page) })
 
   test('dashboard shows KPI cards, risk charts and the recent alerts table', async ({ page }) => {
-    for (const name of [/^Total Alerts:/, /^High Risk Alerts:/, /^Monitored Transactions:/]) await expect(page.getByRole('button', { name })).toBeVisible()
+    for (const name of [/^Total Alerts/, /^High Risk Alerts/, /^Monitored Transactions/]) await expect(page.getByRole('button', { name })).toBeVisible()
     await expect(page.getByText('Alerts by Risk Level')).toBeVisible()
     await expect(page.getByText('Recent Alerts')).toBeVisible()
   })
@@ -21,7 +21,7 @@ test.describe('detection and investigation journey', () => {
 
   test('an alert opens a review sheet whose evidence can be examined', async ({ page }) => {
     await goTo(page, 'alerts', 'Suspicious Activity Review')
-    await page.getByRole('button', { name: /^Review alert/ }).first().click()
+    await page.getByRole('button', { name: /^Investigate alert/ }).first().click()
     const sheet = page.getByRole('dialog', { name: 'Alert investigation' })
     await expect(sheet).toBeVisible()
     await expect(sheet.getByRole('tab', { name: /Evidence/ })).toHaveAttribute('aria-selected', 'true')
@@ -31,7 +31,7 @@ test.describe('detection and investigation journey', () => {
 
   test('an analyst can start a review, with the decision rules enforced', async ({ page }) => {
     await goTo(page, 'alerts', 'Suspicious Activity Review')
-    await page.getByRole('button', { name: /^Review alert/ }).first().click()
+    await page.getByRole('button', { name: /^Investigate alert/ }).first().click()
     const sheet = page.getByRole('dialog', { name: 'Alert investigation' })
     await expect(sheet.getByRole('button', { name: 'Resolve case' })).toBeDisabled()
     await sheet.getByLabel('Review note').fill('too short')

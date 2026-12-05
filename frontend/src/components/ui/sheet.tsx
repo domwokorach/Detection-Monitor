@@ -1,5 +1,6 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { useReturnFocus } from "@/hooks/use-return-focus"
 import { Dialog as SheetPrimitive } from "radix-ui"
 
 import { Button } from "@/components/ui/button"
@@ -43,6 +44,12 @@ function SheetOverlay({
   )
 }
 
+// Mounted only while open, so the opener is captured at the moment the content appears (see useReturnFocus).
+function SheetContentWithReturnFocus({ onCloseAutoFocus, ...props }: React.ComponentProps<typeof SheetPrimitive.Content>) {
+  const returnFocus = useReturnFocus(onCloseAutoFocus)
+  return <SheetPrimitive.Content onCloseAutoFocus={returnFocus} {...props} />
+}
+
 function SheetContent({
   className,
   children,
@@ -56,7 +63,7 @@ function SheetContent({
   return (
     <SheetPortal>
       <SheetOverlay />
-      <SheetPrimitive.Content
+      <SheetContentWithReturnFocus
         data-slot="sheet-content"
         data-side={side}
         className={cn(
@@ -79,7 +86,7 @@ function SheetContent({
             </Button>
           </SheetPrimitive.Close>
         )}
-      </SheetPrimitive.Content>
+      </SheetContentWithReturnFocus>
     </SheetPortal>
   )
 }

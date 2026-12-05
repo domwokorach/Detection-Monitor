@@ -77,15 +77,15 @@
     --subtle: #8199B1; /* 4.3:1 or better on every surface, including the #12304A hover state */
     --accent: #10263D;
     --accent-foreground: #F2F7FC;
-    --destructive: #E85D68;
+    --destructive: #F47F78;
     --border: #1B344D;
     --input: #1B344D;
     --ring: #65B9EE;
     --hl: #8DD4FA;
-    --risk-low: #64C9DE; --risk-medium: #D9AA56; --risk-elevated: #E3B866; --risk-high: #F1A052; --risk-critical: #F0736B;
+    --risk-low: #64C9DE; --risk-medium: #D9AA56; --risk-elevated: #E3B866; --risk-high: #F1A052; --risk-critical: #F47F78;
     --ice: #BFE8FF;
     --ok: #28B99D;
-    --sev-crit: #F0736B; --sev-high: #F1A052; --sev-med: #D9AA56; --sev-low: #64C9DE;
+    --sev-crit: #F47F78; --sev-high: #F1A052; --sev-med: #D9AA56; --sev-low: #64C9DE;
     --chart-1: #65B9EE; --chart-2: #8DD4FA; --chart-3: #BFE8FF; --chart-4: #4F9BD9; --chart-5: #1E5A91;
     --sidebar: #051225;
     --sidebar-foreground: #F2F7FC;
@@ -119,10 +119,10 @@
     --border: #CFDDEA;
     --input: #CFDDEA;
     --ring: #1769A8;
-    --hl: #1769A8;
+    --hl: #145E97;
     --risk-low: #17788D; --risk-medium: #80600E; --risk-elevated: #7A5B0D; --risk-high: #9E520D; --risk-critical: #B02D44;
     --ice: #0F4C81;
-    --ok: #0B7A66;
+    --ok: #09705E;
     --sev-crit: #B02D44; --sev-high: #9E520D; --sev-med: #80600E; --sev-low: #17788D;
     --chart-1: #1769A8; --chart-2: #2A86CF; --chart-3: #0F4C81; --chart-4: #4F9BD9; --chart-5: #8DB4D6;
     --sidebar: #EAF2FA;

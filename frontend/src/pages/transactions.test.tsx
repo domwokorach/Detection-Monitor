@@ -67,7 +67,7 @@ describe('Transactions page', () => {
     const user = userEvent.setup()
     await mount()
     const total = count()
-    await user.click(screen.getByRole('button', { name: 'Select date range' })); await user.click(await screen.findByRole('button', { name: 'Last 1 days' }))
+    await user.click(screen.getByRole('button', { name: /^Select date range/ })); await user.click(await screen.findByRole('button', { name: 'Last 1 days' }))
     expect(count()).toBeLessThanOrEqual(total)
   })
   it('sorts by amount and risk and announces it, keeping focus on the header button', async () => {
