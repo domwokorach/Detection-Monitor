@@ -11,7 +11,7 @@ import { normalizeName } from '@/lib/merchant'
 
 const PAGES: Page[] = ['command', 'transactions', 'map', 'alerts', 'rules', 'investigations', 'cases', 'watchlist', 'audit', 'reports', 'inequality', 'settings', 'terms', 'privacy', 'security', 'accessibility']
 const POLL_MS = 8000
-const SESSION_KEY = 'sentinel.session'
+const SESSION_KEY = 'detection-monitor.session'
 
 export type State = {
   user: User | null

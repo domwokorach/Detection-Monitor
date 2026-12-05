@@ -1,7 +1,7 @@
 import { toast } from 'sonner'
 import { api, getState, guarded, set } from '@/store/app'
 
-const PENDING_KEY = 'sentinel.truelayer'
+const PENDING_KEY = 'detection-monitor.truelayer'
 
 /** Lifts ?code&state off the TrueLayer callback URL at startup so the code never lingers in history. */
 export function captureBankCallback() {

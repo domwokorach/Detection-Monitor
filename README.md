@@ -12,6 +12,7 @@ Event-time rule screening, analyst case management and a tamper-evident audit tr
 
 <br />
 
+[![CI](https://github.com/domwokorach/Detection-Monitor/actions/workflows/ci.yml/badge.svg)](https://github.com/domwokorach/Detection-Monitor/actions/workflows/ci.yml)
 [![Status: portfolio MVP](https://img.shields.io/badge/status-portfolio%20MVP-65B9EE)](RISK.md)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)](backend/Dockerfile)
 [![FastAPI](https://img.shields.io/badge/FastAPI-backend-009688?logo=fastapi&logoColor=white)](backend/requirements.txt)
@@ -57,6 +58,7 @@ Detection Monitor is a UK-focused transaction monitoring, AML analytics and inve
 - [Audit History](#audit-history)
 - [Demo Mode](#demo-mode)
 - [Testing](#testing)
+- [GitHub Packages](#github-packages)
 - [Security](#security)
 - [Documentation Index](#documentation-index)
 - [Licence and Copyright](#licence-and-copyright)
@@ -71,13 +73,14 @@ Detection Monitor is a UK-focused transaction monitoring, AML analytics and inve
 | Geography | The UK Risk Map plots only alerts with `risk_score >= 60`, located by the account's recorded UK local authority. |
 | Assurance | An append-only, SHA-256-linked audit log records user and system actions and can be verified by an administrator. |
 
-The repository contains three front-end/data components:
+The repository is organised as follows:
 
 | Path | Purpose |
 |---|---|
 | `backend/` | FastAPI service, rule engine, worker, audit chain, tests |
 | `frontend/` | Primary React + TypeScript analyst UI (served by Docker Compose) |
 | `frontend-vue/` | Vue 3 port of the UI, with an AML Command Center layout. **Not** part of Docker Compose. The dashboard screenshot above was captured from this variant |
+| `packages/ui/` | `@domwokorach/detection-monitor-ui`: small accessible React component library (risk badges, KPI cards, theme toggle) with its own tests |
 | `uk-population-map/`, `uk-cities-inequality/` | Supporting data-visualisation experiments and their ONS source data |
 
 ## Features
@@ -201,7 +204,7 @@ More detail: [DESIGN.md](DESIGN.md) (UI) and [RULE.md](RULE.md) (detection logic
 Prerequisites: **Docker Engine** with **Docker Compose v2** for the full stack, or Python 3.12+ and Node.js 22 for local development.
 
 ```bash
-git clone <your-repository-url> detection-monitor
+git clone https://github.com/domwokorach/Detection-Monitor.git detection-monitor
 cd detection-monitor
 cp .env.example .env
 # Replace every example secret in .env before any exposed deployment.
@@ -267,8 +270,6 @@ docker compose logs -f worker # watch screening
 docker compose down           # stop (keeps the database volume)
 docker compose down -v        # stop and delete the database volume
 ```
-
-The internal Compose project name is still `sentinel-monitor` and the API title reads "Sentinel", legacy names from before the rebrand.
 
 ## API Documentation
 
@@ -354,7 +355,7 @@ The dashboard screenshot in this README was captured in demo mode. The seeded ba
 
 ## Testing
 
-Backend (51 test functions across six files; they use isolated SQLite databases and an in-memory stand-in for Redis):
+Backend (76 test cases across six files; they use isolated SQLite databases and an in-memory stand-in for Redis):
 
 ```bash
 cd backend
@@ -372,7 +373,67 @@ npm test
 npm run build
 ```
 
+Component library (React Testing Library) and the Vue build:
+
+```bash
+cd packages/ui && npm ci && npm test && npm run typecheck
+cd frontend-vue && npm ci && npm run build   # vue-tsc type-check + production build
+```
+
+All of the above run on every push and pull request via [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
+
 SQLite tests do not cover PostgreSQL concurrency, Compose start-up or browser behaviour; verify those in an integration environment.
+
+## GitHub Packages
+
+Container images are published to the GitHub Container Registry (GHCR) by [`.github/workflows/publish-packages.yml`](.github/workflows/publish-packages.yml).
+
+| Component | Image | Built from |
+|---|---|---|
+| Backend API | [`ghcr.io/domwokorach/detection-monitor-api`](https://github.com/domwokorach/Detection-Monitor/pkgs/container/detection-monitor-api) | `backend/Dockerfile` |
+| Frontend (React, served by Nginx) | [`ghcr.io/domwokorach/detection-monitor-web`](https://github.com/domwokorach/Detection-Monitor/pkgs/container/detection-monitor-web) | `frontend/Dockerfile` |
+| Worker | reuses the API image | command `python -m app.worker` |
+
+PostgreSQL and Redis are not published; use the official `postgres:16-alpine` and `redis:7-alpine` images. All packages are listed at <https://github.com/domwokorach?tab=packages&repo_name=Detection-Monitor>.
+
+### Versioning
+
+Releases use [semantic versioning](https://semver.org/). To publish `v0.1.0`:
+
+```bash
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+The workflow runs the backend and frontend tests, scans dependencies and each image (HIGH/CRITICAL fixable findings fail the run), then pushes both images with an SBOM and provenance attestation. Nothing is uploaded if any step fails.
+
+| Trigger | Tags published |
+|---|---|
+| `v1.2.3` | `1.2.3`, `1.2`, `1` (not `1` while on `0.x`), `latest` |
+| `v1.2.3-rc.1` (prerelease) | `1.2.3-rc.1` only. Never `latest` |
+| Manual run (Actions > Publish packages > Run workflow) | `preview-<short-sha>` only |
+
+Each run's summary lists the immutable digest. Deploy by digest to be certain of what you run.
+
+### Pull
+
+```bash
+docker pull ghcr.io/domwokorach/detection-monitor-api:0.1.0
+docker pull ghcr.io/domwokorach/detection-monitor-web:0.1.0
+
+# Pin to an immutable digest (shown in the workflow run summary)
+docker pull ghcr.io/domwokorach/detection-monitor-api@sha256:<digest>
+```
+
+### Deployment guidance
+
+- Run the worker from the API image: `docker run ... ghcr.io/domwokorach/detection-monitor-api:0.1.0 python -m app.worker`.
+- Configuration is **not** baked in. Supply `DATABASE_URL`, `REDIS_URL`, `JWT_SECRET`, demo passwords and any TrueLayer or Logo.dev secrets at run time (environment or your platform's secret store). See [Environment Configuration](#environment-configuration).
+- The web image proxies `/api/` to a host named `api` on port 8000; give the API container that network alias.
+- The published web image is built without a Logo.dev publishable key. Rebuild locally with `--build-arg VITE_LOGO_DEV_PUBLISHABLE_KEY=...` if you want brand logos.
+- Packages are private until you change visibility under *Package settings*. Review the contents before making them public.
+
+> **Development only.** These images are a portfolio MVP built for evaluation with synthetic data. They are not production-certified, contain no real banking data, and the defaults in `compose.yaml` (for example `JWT_SECRET`) are placeholders you must replace. See [SECURITY.md](SECURITY.md) and [RISK.md](RISK.md).
 
 ## Security
 
