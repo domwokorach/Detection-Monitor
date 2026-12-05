@@ -1,6 +1,6 @@
 # Design System
 
-The Detection Monitor interface is a dark-first, data-dense analyst workspace. This document records the design tokens and conventions used in `frontend/` (React) and mirrored in `frontend-vue/`. Where the implementation differs from the stated target, that is called out in [Implementation status](#implementation-status).
+The Detection Monitor interface is a dark-first, data-dense analyst workspace. This document records the design tokens and conventions used in `frontend/` (React). Where the implementation differs from the stated target, that is called out in [Implementation status](#implementation-status).
 
 ## Contents
 
@@ -35,7 +35,7 @@ The Detection Monitor interface is a dark-first, data-dense analyst workspace. T
 | Application name | **Detection Monitor** (bold weight in the wordmark) |
 | Tagline | Catch detection before it settles. |
 | Strapline | Financial intelligence, detection and real-time transaction monitoring for UK banking workflows. |
-| Logo | Shield-and-padlock mark plus wordmark, implemented in `DetectionMonitorLogo.tsx` / `.vue`. Hero artwork: `public/images/detection-shield.png` |
+| Logo | Shield-and-padlock mark plus wordmark, implemented in `DetectionMonitorLogo.tsx`. Hero artwork: `public/images/detection-shield.png` |
 
 Ownership and licensing of the logo artwork is **unconfirmed**; see [copyright.md](copyright.md).
 
@@ -112,8 +112,8 @@ Conventions: compact professional financial presentation: small caption sizes (1
 
 | Chart | Library | Notes |
 |---|---|---|
-| Alerts by Risk Level (donut + legend) | Recharts / ECharts (Vue) | Centre label shows total; legend lists count and percentage |
-| Alerts Over Time (area) | Recharts / ECharts (Vue) | Accent blue line, soft gradient fill, minimal gridlines |
+| Alerts by Risk Level (donut + legend) | Recharts | Centre label shows total; legend lists count and percentage |
+| Alerts Over Time (area) | Recharts | Accent blue line, soft gradient fill, minimal gridlines |
 | KPI sparklines | SVG | No axes; trend only |
 | Watchlist hits (step chart) | Recharts | Stacked categories, `#030B14` plot well |
 | Dashboard UK Risk Map | D3 + topojson | County shading, proportional markers, zoom controls, county search, nation filters |
@@ -144,8 +144,7 @@ Dashboard bands come from `frontend/src/lib/risk.ts`. Alert-queue and map bands 
 
 | Item | Target | Actual |
 |---|---|---|
-| 5 px radius | All dashboard controls and cards | Enforced by scoped CSS on the Alerts, City Inequality, Investigations and Watchlist chart areas. The global shadcn `--radius` is `0.625rem` and `.dash-card` is 10 px; the Vue variant uses Tailwind `rounded-lg`/`rounded-md`. Unifying these is outstanding work |
+| 5 px radius | All dashboard controls and cards | Enforced by scoped CSS on the Alerts, City Inequality, Investigations and Watchlist chart areas. The global shadcn `--radius` is `0.625rem` and `.dash-card` is 10 px. Unifying these is outstanding work |
 | Dark default | Yes | Yes |
 | Geist fonts | Yes | Yes (self-hosted via Fontsource) |
 | Contrast audit | WCAG 2.2 AA | Not performed |
-| Component library in Vue variant | shadcn/ui | Not applicable: Vue uses Reka UI and custom components |

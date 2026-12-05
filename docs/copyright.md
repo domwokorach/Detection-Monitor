@@ -19,7 +19,7 @@
 | Work | Ownership status |
 |---|---|
 | Back-end code (`backend/`) | Original project work. Holder: Dominic Wokorach Olanya. If AI coding assistance was used, confirm the owner's position under applicable law and the assistant provider's terms |
-| Front-end code (`frontend/`, `frontend-vue/`) | Original project work, built on third-party libraries (below). Holder: Dominic Wokorach Olanya |
+| Front-end code (`frontend/`) | Original project work, built on third-party libraries (below). Holder: Dominic Wokorach Olanya |
 | Design system ([design.md](design.md)): palette, layout, copy | Original project work. Holder: Dominic Wokorach Olanya |
 | Documentation (this set of Markdown files) | Original project work. Holder: Dominic Wokorach Olanya |
 | Synthetic data (accounts, transactions, addresses, IPs) | Fictional, created for the demo. IP addresses use documentation ranges; company and person names are fictional, and any resemblance to real entities is coincidental |
@@ -55,11 +55,10 @@ Dependencies keep their own licences and copyright. The table lists the principa
 | argon2-cffi | Password hashing | MIT |
 | psycopg | PostgreSQL driver | LGPL-3.0 |
 | PostgreSQL, Redis (Docker images) | Data stores | PostgreSQL licence; Redis 7 images are BSD-3-Clause (later Redis versions use different terms; check the tag you run) |
-| React, Vue, Vite, TypeScript | Front end | MIT / Apache-2.0 |
+| React, Vite, TypeScript | Front end | MIT / Apache-2.0 |
 | Tailwind CSS, shadcn/ui, Radix UI | Styling and components | MIT |
 | Recharts, D3, topojson-client | Charts and maps | MIT / ISC / BSD-3-Clause |
-| ECharts | Vue charts | Apache-2.0 |
-| Motion / `motion-v` | Animation | MIT |
+| Motion | Animation | MIT |
 | MapLibre GL, `react-map-gl` | Map rendering | BSD-3-Clause / MIT |
 
 ### Fonts

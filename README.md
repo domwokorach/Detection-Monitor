@@ -90,7 +90,6 @@ The repository is organised as follows:
 |---|---|
 | `backend/` | FastAPI service, rule engine, worker, audit chain, tests |
 | `frontend/` | Primary React + TypeScript analyst UI (served by Docker Compose) |
-| `frontend-vue/` | Vue 3 port of the UI, with an AML Command Center layout. **Not** part of Docker Compose. The dashboard screenshot above was captured from this variant |
 | `packages/ui/` | `@domwokorach/detection-monitor-ui`: small accessible React component library (risk badges, KPI cards, theme toggle) with its own tests |
 | `data-experiments/uk-population-map/`, `data-experiments/uk-cities-inequality/` | Supporting data-visualisation experiments and their ONS source data |
 
@@ -117,7 +116,6 @@ Status key: **Implemented** = present in the code in this repository. **Demo-onl
 | "Analyst assistant" / AI Risk Intelligence panel | Implemented as deterministic text | Restates stored rule evidence. It is **not** a language model and does not produce independent risk assessments |
 | SSO / MFA, rate limiting, JWT rotation | Planned | See the hardening backlog in [docs/risk.md](docs/risk.md) |
 | Sanctions/PEP data feeds, SAR/STR workflow | Planned | Not implemented |
-| Customers, Reports, Settings pages (Vue variant) | Placeholder | Render a placeholder screen in `frontend-vue/` |
 
 ## Application Screenshots
 
@@ -143,8 +141,6 @@ Both images are real captures of the running application and are reproduced unmo
 | TanStack Query, Sonner, next-themes | Data fetching, toasts, theming |
 | Geist Sans / Geist Mono, Hugeicons, Lucide | Typography and icons |
 | Vitest | Front-end unit tests |
-
-`frontend-vue/` uses Vue 3, Reka UI, ECharts, `motion-v`, D3 and Tailwind CSS 4.
 
 **Backend (`backend/`)**
 
@@ -241,8 +237,6 @@ cd frontend
 npm install
 npm run dev        # http://localhost:5173, /api proxied to http://localhost:8000
 ```
-
-The Vue variant is run the same way from `frontend-vue/` (`npm install && npm run dev`).
 
 ## Environment Configuration
 
@@ -395,11 +389,10 @@ npx playwright install chromium   # first run only
 npm run test:e2e
 ```
 
-Component library (React Testing Library) and the Vue build:
+Component library (React Testing Library):
 
 ```bash
 cd packages/ui && npm ci && npm test && npm run typecheck
-cd frontend-vue && npm ci && npm run build   # vue-tsc type-check + production build
 ```
 
 All of the above run on every push and pull request via [`.github/workflows/ci.yml`](.github/workflows/ci.yml); coverage reports and the Playwright report are uploaded as workflow artefacts. CodeQL, dependency review and `pip-audit`/`npm audit` run from [`.github/workflows/security.yml`](.github/workflows/security.yml).

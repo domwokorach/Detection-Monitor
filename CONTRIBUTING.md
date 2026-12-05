@@ -23,9 +23,8 @@ ruff check app tests
 cd frontend && npm ci && npm run test:coverage && npm run build
 npm run test:e2e                  # Playwright, demo mode, needs `npx playwright install chromium` once
 
-# Component library and Vue port
+# Component library
 cd packages/ui && npm ci && npm run typecheck && npm run test:coverage && npm run build
-cd frontend-vue && npm ci && npm run build
 ```
 
 ## Workflow

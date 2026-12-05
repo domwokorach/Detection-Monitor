@@ -52,8 +52,6 @@ jobs:
         include:
           - dir: frontend
             commands: npm run test:coverage && npm run build
-          - dir: frontend-vue
-            commands: npm run build
           - dir: packages/ui
             commands: npm run typecheck && npm run test:coverage && npm run build
     steps:
@@ -68,7 +66,7 @@ jobs:
       - run: ${{ matrix.commands }}
         working-directory: ${{ matrix.dir }}
       - uses: actions/upload-artifact@v4
-        if: always() && matrix.dir != 'frontend-vue'
+        if: always()
         with:
           name: coverage-${{ strategy.job-index }}
           path: ${{ matrix.dir }}/coverage
