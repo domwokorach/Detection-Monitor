@@ -8,7 +8,7 @@ ARG VITE_LOGO_DEV_PUBLISHABLE_KEY=
 ENV VITE_LOGO_DEV_PUBLISHABLE_KEY=$VITE_LOGO_DEV_PUBLISHABLE_KEY
 RUN npm run build
 
-FROM nginx:1.27-alpine
+FROM nginx:1.31-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /site/dist /usr/share/nginx/html
 EXPOSE 80
