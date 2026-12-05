@@ -371,9 +371,9 @@ Full details, thresholds and the list of required CI checks are in [docs/testing
 | Layer | Result on the release commit |
 |---|---|
 | Backend (pytest, 90% lines and branches enforced) | 166 tests; **97.7% lines/statements, 92.0% branches** |
-| Frontend unit and component tests (Vitest, React Testing Library, MSW; 90% on all four metrics enforced) | **__FE_TESTS__ tests across __FE_FILES__ files; statements __FE_S__%, branches __FE_B__%, functions __FE_F__%, lines __FE_L__%** |
+| Frontend unit and component tests (Vitest, React Testing Library, MSW; 90% on all four metrics enforced) | **583 tests across 51 files; statements 98.1%, branches 93.4%, functions 97.0%, lines 98.9%** |
 | Component library `packages/ui` (90% enforced) | 100% statements, lines and functions; 94% branches |
-| End to end (Playwright) | Chromium, Firefox, WebKit, Pixel 7 and iPhone 14: __E2E__ |
+| End to end (Playwright) | Chromium, Firefox, WebKit, Pixel 7 and iPhone 14: 67 tests per project (335 across the five), all passing |
 | Accessibility (axe-core, WCAG 2.0/2.1/2.2 A and AA rules, zero critical or serious violations) | Sign-in page, all 15 pages, light and dark themes, modals; desktop and mobile |
 
 Coverage excludes only vendored shadcn/ui primitives (`src/components/ui`), type declarations and the tests themselves. See [docs/testing.md](docs/testing.md#what-is-excluded-and-why).
