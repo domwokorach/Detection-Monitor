@@ -13,7 +13,7 @@ class ResizeObserverStub {
   observe(target: Element) { queueMicrotask(() => this.cb([{ target, contentRect: { width: 600, height: 400, top: 0, left: 0, right: 600, bottom: 400, x: 0, y: 0, toJSON() {} } } as ResizeObserverEntry], this as unknown as ResizeObserver)) }
   unobserve() {} disconnect() {}
 }
-vi.stubGlobal('ResizeObserver', ResizeObserverStub)
+globalThis.ResizeObserver = ResizeObserverStub as unknown as typeof ResizeObserver
 window.matchMedia = window.matchMedia || ((query: string) => ({
   matches: false, media: query, onchange: null, addListener() {}, removeListener() {},
   addEventListener() {}, removeEventListener() {}, dispatchEvent: () => false,
