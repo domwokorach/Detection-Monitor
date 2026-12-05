@@ -51,8 +51,9 @@ export default function Alerts() {
     return alerts.filter(a => pass(a) && match(a)).sort((x, y) => (v(x) - v(y)) * sort.dir || PRIORITY[y.priority] - PRIORITY[x.priority])
   }, [alerts, filter, sort, user, q, sev, accounts])
   const sortBy = (key: SortKey) => setSort(s => ({ key, dir: s.key === key ? (s.dir === 1 ? -1 : 1) : -1 }))
-  const Head = ({ k, children, className }: { k: SortKey; children: string; className?: string }) => (
-    <TableHead className={className} aria-sort={sort.key === k ? (sort.dir === 1 ? 'ascending' : 'descending') : 'none'}>
+  // A plain function, not a component: a component declared here would remount on every sort and drop keyboard focus.
+  const head = (k: SortKey, children: string, className?: string) => (
+    <TableHead key={k} className={className} aria-sort={sort.key === k ? (sort.dir === 1 ? 'ascending' : 'descending') : 'none'}>
       <button className="inline-flex items-center gap-1 rounded outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring" onClick={() => sortBy(k)}>{children}{sort.key === k ? (sort.dir === 1 ? <ArrowUp className="size-3" /> : <ArrowDown className="size-3" />) : <ArrowUpDown className="size-3 opacity-50" />}</button>
     </TableHead>)
   const tabs: [Filter, string][] = [['ACTIVE', 'Active'], ['HIGH', 'High priority'], ['ESCALATED', 'Escalated'], ['MINE', 'Assigned to me'], ['CLOSED', 'Closed']]
@@ -74,7 +75,7 @@ export default function Alerts() {
           : !shown.length ? <EmptyState icon={BellOff} title="No alerts here" body="Nothing in this view. Switch filters or check back after new transactions are screened." />
           : (
             <Table>
-              <TableHeader><TableRow><TableHead>Alert ID</TableHead><TableHead>Merchant</TableHead><TableHead className="hidden lg:table-cell">Customer ref</TableHead><Head k="amount" className="text-right">Amount (£)</Head><Head k="risk_score">Score</Head><TableHead>Severity</TableHead><Head k="created_at" className="hidden md:table-cell">Detected</Head><TableHead>Status</TableHead><TableHead className="hidden xl:table-cell">Analyst</TableHead><TableHead className="text-right"><span className="sr-only">Actions</span></TableHead></TableRow></TableHeader>
+              <TableHeader><TableRow><TableHead>Alert ID</TableHead><TableHead>Merchant</TableHead><TableHead className="hidden lg:table-cell">Customer ref</TableHead>{head('amount', 'Amount (£)', 'text-right')}{head('risk_score', 'Score')}<TableHead>Severity</TableHead>{head('created_at', 'Detected', 'hidden md:table-cell')}<TableHead>Status</TableHead><TableHead className="hidden xl:table-cell">Analyst</TableHead><TableHead className="text-right"><span className="sr-only">Actions</span></TableHead></TableRow></TableHeader>
               <TableBody>{shown.map((a, i) => { const m = merchantFor(a.transaction.counterparty), isNew = fresh.has(a.id); return (
                 <motion.tr key={a.id} initial={{ opacity: 0, y: isNew ? -10 : 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: isNew ? 0.3 : 0.18, delay: isNew ? 0 : Math.min(i, 10) * 0.02 }} tabIndex={0} aria-label={`Investigate alert ${shortId(a.id)} for ${a.transaction.counterparty}`}
                   className={`cursor-pointer border-b outline-none transition-[background-color,box-shadow] duration-200 hover:bg-muted/50 focus-visible:bg-muted/50 hover:shadow-[inset_2px_0_0_var(--primary)] ${isNew ? 'bg-primary/10' : ''}`} onClick={() => setOpen(a.id)} onKeyDown={e => { if (e.key === 'Enter' && e.target === e.currentTarget) setOpen(a.id) }}>
