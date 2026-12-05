@@ -63,7 +63,7 @@ jobs:
           node-version: "22"
       - name: npm audit (all packages, high and above)
         run: |
-          for dir in frontend frontend-vue packages/ui; do
+          for dir in frontend packages/ui; do
             echo "::group::$dir"
             (cd "$dir" && npm ci --no-audit --no-fund --ignore-scripts && npm audit --audit-level=high)
             echo "::endgroup::"

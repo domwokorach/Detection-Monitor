@@ -19,7 +19,7 @@
 | Work | Ownership status |
 |---|---|
 | Back-end code (`backend/`) | Original project work. Holder: Dominic Wokorach Olanya. If AI coding assistance was used, confirm the owner's position under applicable law and the assistant provider's terms |
-| Front-end code (`frontend/`, `frontend-vue/`) | Original project work, built on third-party libraries (below). Holder: Dominic Wokorach Olanya |
+| Front-end code (`frontend/`) | Original project work, built on third-party libraries (below). Holder: Dominic Wokorach Olanya |
 | Design system ([design.md](design.md)): palette, layout, copy | Original project work. Holder: Dominic Wokorach Olanya |
 | Documentation (this set of Markdown files) | Original project work. Holder: Dominic Wokorach Olanya |
 | Synthetic data (accounts, transactions, addresses, IPs) | Fictional, created for the demo. IP addresses use documentation ranges; company and person names are fictional, and any resemblance to real entities is coincidental |
@@ -27,7 +27,7 @@
 
 ## Screenshots
 
-`docs/images/dashboard-overview.png` and `docs/images/login-screen.png` are captures of the running Detection Monitor interface, supplied by the project owner and reproduced **unmodified**. They contain:
+`docs/images/dashboard-overview.png` and `docs/images/login-screen.png` are automated captures (Playwright, Chromium, 1440x900, demo mode, map tiles blocked) of the React application at release 1.0.0, reproduced **unmodified**. They replace earlier captures that showed the removed Vue variant. They contain:
 
 - the application's own interface (holder: Dominic Wokorach Olanya),
 - simulated demo data, which does not describe real people or transactions,
@@ -55,12 +55,12 @@ Dependencies keep their own licences and copyright. The table lists the principa
 | argon2-cffi | Password hashing | MIT |
 | psycopg | PostgreSQL driver | LGPL-3.0 |
 | PostgreSQL, Redis (Docker images) | Data stores | PostgreSQL licence; Redis 7 images are BSD-3-Clause (later Redis versions use different terms; check the tag you run) |
-| React, Vue, Vite, TypeScript | Front end | MIT / Apache-2.0 |
+| React, Vite, TypeScript | Front end | MIT / Apache-2.0 |
 | Tailwind CSS, shadcn/ui, Radix UI | Styling and components | MIT |
 | Recharts, D3, topojson-client | Charts and maps | MIT / ISC / BSD-3-Clause |
-| ECharts | Vue charts | Apache-2.0 |
-| Motion / `motion-v` | Animation | MIT |
+| Motion | Animation | MIT |
 | MapLibre GL, `react-map-gl` | Map rendering | BSD-3-Clause / MIT |
+| Vitest, Testing Library, MSW, Playwright, axe-core, ESLint | Test and lint tooling (dev dependencies, not shipped) | MIT / MPL-2.0 (axe-core) / Apache-2.0 |
 
 ### Fonts
 
@@ -99,3 +99,5 @@ TrueLayer is used only through its public sandbox API; TrueLayer's name and mark
 ## Reporting a copyright concern
 
 If you believe the repository includes your work without permission, contact `<owner contact: requires configuration>` with details, and the material will be reviewed and removed or credited as appropriate.
+
+**Licence audit (frontend production dependencies, December 2026):** 378 MIT, 59 ISC, 12 BSD-3-Clause, 7 BSD-2-Clause, 7 Apache-2.0, and a small number of BlueOak-1.0.0, 0BSD, Unlicense and dual-licensed packages. The only non-permissive entries are `lightningcss` (MPL-2.0, a build tool, file-level copyleft, not redistributed), the Geist font packages (OFL-1.1, fonts) and `caniuse-lite` (CC-BY-4.0, browser-support data used at build time). No GPL/AGPL/LGPL package was found in the front-end production tree. Re-run `npx license-checker-rseidelsohn --production --summary` before redistribution.

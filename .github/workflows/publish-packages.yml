@@ -60,7 +60,7 @@ jobs:
           npm run build
 
       - name: Dependency vulnerability scan
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           scan-type: fs
           scan-ref: .
@@ -68,7 +68,7 @@ jobs:
           severity: HIGH,CRITICAL
           ignore-unfixed: true
           exit-code: "1"
-          skip-dirs: frontend-vue,data-experiments,node_modules
+          skip-dirs: data-experiments,node_modules
 
   publish:
     name: Publish ${{ matrix.package }}
@@ -133,7 +133,7 @@ jobs:
           cache-to: type=gha,mode=max,scope=${{ matrix.package }}
 
       - name: Scan image for vulnerabilities
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: scan-target:${{ matrix.package }}
           scanners: vuln

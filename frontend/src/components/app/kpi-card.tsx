@@ -19,7 +19,8 @@ export function KpiCard({ kpi, compare, index }: { kpi: Kpi; compare: string; in
   const config = { v: { label, color } } satisfies ChartConfig
   return (
     <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, delay: index * 0.06, ease: 'easeOut' }}>
-      <Card role="button" tabIndex={0} aria-label={`${label}: ${value}. Open details`} onClick={onOpen} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpen?.() } }}
+      {/* No aria-label: the accessible name comes from the visible text (WCAG 2.5.3 Label in Name), including the figure and change. */}
+      <Card role="button" tabIndex={0} onClick={onOpen} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpen?.() } }}
         className="dash-card cursor-pointer gap-0 rounded-[10px] p-3.5 ring-0 outline-none focus-visible:ring-2 focus-visible:ring-ring">
         <div className="flex items-center gap-2">
           <span className="grid size-6 place-items-center rounded-md border bg-secondary" style={{ color }}><Icon className="size-[13px]" strokeWidth={1.75} aria-hidden="true" /></span>

@@ -1,5 +1,6 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { useReturnFocus } from "@/hooks/use-return-focus"
 import { AlertDialog as AlertDialogPrimitive } from "radix-ui"
 
 import { Button } from "@/components/ui/button"
@@ -42,6 +43,12 @@ function AlertDialogOverlay({
   )
 }
 
+// Mounted only while open, so the opener is captured at the moment the content appears (see useReturnFocus).
+function AlertDialogContentWithReturnFocus({ onCloseAutoFocus, ...props }: React.ComponentProps<typeof AlertDialogPrimitive.Content>) {
+  const returnFocus = useReturnFocus(onCloseAutoFocus)
+  return <AlertDialogPrimitive.Content onCloseAutoFocus={returnFocus} {...props} />
+}
+
 function AlertDialogContent({
   className,
   size = "default",
@@ -52,7 +59,7 @@ function AlertDialogContent({
   return (
     <AlertDialogPortal>
       <AlertDialogOverlay />
-      <AlertDialogPrimitive.Content
+      <AlertDialogContentWithReturnFocus
         data-slot="alert-dialog-content"
         data-size={size}
         className={cn(

@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { AlertSheet } from '@/components/app/alert-sheet'
 import { EmptyState, ErrorState, Mono, PageHeader, RiskBadge, StatusBadge } from '@/components/app/common'
 import { MerchantLogo } from '@/components/app/merchant-logo'
@@ -49,10 +49,11 @@ export default function Alerts() {
     const needle = q.trim().toLowerCase()
     const match = (a: (typeof alerts)[number]) => (sev === 'all' || riskLevel(a.risk_score) === sev) && (!needle || `${shortId(a.id)} ${a.transaction.counterparty} ${custRef(a.transaction.account_id)}`.toLowerCase().includes(needle))
     return alerts.filter(a => pass(a) && match(a)).sort((x, y) => (v(x) - v(y)) * sort.dir || PRIORITY[y.priority] - PRIORITY[x.priority])
-  }, [alerts, filter, sort, user, q, sev, accounts])
+  }, [alerts, filter, sort, user, q, sev, accounts]) // eslint-disable-line react-hooks/exhaustive-deps
   const sortBy = (key: SortKey) => setSort(s => ({ key, dir: s.key === key ? (s.dir === 1 ? -1 : 1) : -1 }))
-  const Head = ({ k, children, className }: { k: SortKey; children: string; className?: string }) => (
-    <TableHead className={className} aria-sort={sort.key === k ? (sort.dir === 1 ? 'ascending' : 'descending') : 'none'}>
+  // A plain function, not a component: a component declared here would remount on every sort and drop keyboard focus.
+  const head = (k: SortKey, children: string, className?: string) => (
+    <TableHead key={k} className={className} aria-sort={sort.key === k ? (sort.dir === 1 ? 'ascending' : 'descending') : 'none'}>
       <button className="inline-flex items-center gap-1 rounded outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring" onClick={() => sortBy(k)}>{children}{sort.key === k ? (sort.dir === 1 ? <ArrowUp className="size-3" /> : <ArrowDown className="size-3" />) : <ArrowUpDown className="size-3 opacity-50" />}</button>
     </TableHead>)
   const tabs: [Filter, string][] = [['ACTIVE', 'Active'], ['HIGH', 'High priority'], ['ESCALATED', 'Escalated'], ['MINE', 'Assigned to me'], ['CLOSED', 'Closed']]
@@ -68,13 +69,14 @@ export default function Alerts() {
       </div>
       <Tabs value={filter} onValueChange={v => setFilter(v as Filter)}>
         <TabsList className="mb-3 h-auto flex-wrap">{tabs.map(([v, l]) => <TabsTrigger key={v} value={v}>{l}<span className="ml-1 rounded-full bg-muted px-1.5 text-[10px] tnum">{counts[v]}</span></TabsTrigger>)}</TabsList>
-      </Tabs>
+        {/* The active tab's panel must exist so the tab's aria-controls resolves; its contents are the same table for every filter. */}
+        <TabsContent value={filter} className="mt-0">
       <Card className="dash-card p-2">
         {loading ? <div className="space-y-2 p-1" aria-busy="true">{Array.from({ length: 7 }, (_, i) => <Skeleton key={i} className="h-9" />)}</div>
           : !shown.length ? <EmptyState icon={BellOff} title="No alerts here" body="Nothing in this view. Switch filters or check back after new transactions are screened." />
           : (
             <Table>
-              <TableHeader><TableRow><TableHead>Alert ID</TableHead><TableHead>Merchant</TableHead><TableHead className="hidden lg:table-cell">Customer ref</TableHead><Head k="amount" className="text-right">Amount (£)</Head><Head k="risk_score">Score</Head><TableHead>Severity</TableHead><Head k="created_at" className="hidden md:table-cell">Detected</Head><TableHead>Status</TableHead><TableHead className="hidden xl:table-cell">Analyst</TableHead><TableHead className="text-right"><span className="sr-only">Actions</span></TableHead></TableRow></TableHeader>
+              <TableHeader><TableRow><TableHead>Alert ID</TableHead><TableHead>Merchant</TableHead><TableHead className="hidden lg:table-cell">Customer ref</TableHead>{head('amount', 'Amount (£)', 'text-right')}{head('risk_score', 'Score')}<TableHead>Severity</TableHead>{head('created_at', 'Detected', 'hidden md:table-cell')}<TableHead>Status</TableHead><TableHead className="hidden xl:table-cell">Analyst</TableHead><TableHead className="text-right"><span className="sr-only">Actions</span></TableHead></TableRow></TableHeader>
               <TableBody>{shown.map((a, i) => { const m = merchantFor(a.transaction.counterparty), isNew = fresh.has(a.id); return (
                 <motion.tr key={a.id} initial={{ opacity: 0, y: isNew ? -10 : 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: isNew ? 0.3 : 0.18, delay: isNew ? 0 : Math.min(i, 10) * 0.02 }} tabIndex={0} aria-label={`Investigate alert ${shortId(a.id)} for ${a.transaction.counterparty}`}
                   className={`cursor-pointer border-b outline-none transition-[background-color,box-shadow] duration-200 hover:bg-muted/50 focus-visible:bg-muted/50 hover:shadow-[inset_2px_0_0_var(--primary)] ${isNew ? 'bg-primary/10' : ''}`} onClick={() => setOpen(a.id)} onKeyDown={e => { if (e.key === 'Enter' && e.target === e.currentTarget) setOpen(a.id) }}>
@@ -85,10 +87,12 @@ export default function Alerts() {
                   <TableCell><Mono>{a.risk_score}</Mono></TableCell><TableCell><RiskBadge score={a.risk_score} showScore={false} /></TableCell>
                   <TableCell className="tech hidden whitespace-nowrap text-[11px] text-muted-foreground md:table-cell">{dateTime(a.created_at)}</TableCell><TableCell><StatusBadge status={a.status} /></TableCell>
                   <TableCell className="hidden text-[11px] text-muted-foreground xl:table-cell">{analyst(a.assigned_to)}</TableCell>
-                  <TableCell className="text-right"><Button size="xs" variant="outline" aria-label={`Review alert ${shortId(a.id)}`} onClick={e => { e.stopPropagation(); setOpen(a.id) }}><Icon icon={ViewIcon} size={12} />Investigate</Button></TableCell>
+                  <TableCell className="text-right"><Button size="xs" variant="outline" onClick={e => { e.stopPropagation(); setOpen(a.id) }}><Icon icon={ViewIcon} size={12} />Investigate{' '}<span className="sr-only">alert {shortId(a.id)}</span></Button></TableCell>
                 </motion.tr>) })}</TableBody>
             </Table>)}
       </Card>
+        </TabsContent>
+      </Tabs>
       <AlertSheet alertId={open} onClose={() => setOpen(null)} />
     </div>
   )

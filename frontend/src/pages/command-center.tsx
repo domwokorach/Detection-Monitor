@@ -131,9 +131,10 @@ export default function CommandCenter() {
             {!topLocations.length && <p className="py-8 text-center text-[11px] text-subtle">No counties at {RISK_THRESHOLD}+ right now</p>}
             <ul className="space-y-1">{topLocations.map((l, i) => { const m = RISK_META[riskLevel(l.riskScore)]; return (
               <motion.li key={l.code} initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 + i * 0.04 }}>
-                <button className="w-full rounded-md px-1.5 py-1.5 text-left outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring" aria-label={`Show ${l.name} on the map: ${l.alerts} alerts`} onClick={() => mapRef.current?.select(l.code)}>
+                <button className="w-full rounded-md px-1.5 py-1.5 text-left outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring" onClick={() => mapRef.current?.select(l.code)}>
                   <div className="flex items-baseline justify-between text-[11px]"><span className="truncate">{l.name}</span><span className="flex items-center gap-2 tnum">{l.alerts}<span className="w-14 text-right text-[10px]" style={{ color: m.color }}>{m.label}</span></span></div>
-                  <Progress value={(l.alerts / topLocations[0].alerts) * 100} className="mt-1.5 h-[3px]" />
+                  <span className="sr-only">, show on the map</span>
+                  <Progress value={(l.alerts / topLocations[0].alerts) * 100} className="mt-1.5 h-[3px]" aria-hidden="true" />
                 </button>
               </motion.li>) })}</ul>
           </CardContent>

@@ -24,8 +24,7 @@ Detection Monitor is a three-part system: a FastAPI backend with a background wo
 | `backend/app/services/` | Business logic, kept out of the routers: `rules.py` and `screening.py` (rule engine), `audit.py` (hash-chained audit trail), `investigation.py`, `register.py`, `watchlist.py`, plus the TrueLayer and Logo.dev integrations |
 | `backend/app/worker.py` | Outbox consumer: drains `outbox_events` under a database lock, so processing survives Redis outages |
 | `backend/app/seed.py` | Synthetic demo data (enabled by `SEED_DEMO=1`) |
-| `frontend/` | Primary React 19 + TypeScript UI (Vite, Tailwind, shadcn-style components). `src/pages` hold routes, `src/components` UI, `src/services` API/demo clients, `src/lib` pure logic with unit tests |
-| `frontend-vue/` | Vue 3 port of the UI, deployed under `/vue`; not part of Docker Compose |
+| `frontend/` | Primary React 19 + TypeScript UI (Vite, Tailwind, shadcn-style components). `src/pages` hold routes, `src/components` UI, `src/services` API/demo clients, `src/lib` pure logic. Covered by Vitest component, integration and unit tests (90% enforced) and Playwright end-to-end and axe-core accessibility tests; see [testing.md](testing.md) |
 | `packages/ui/` | Small published React component library with its own tests |
 | `data-experiments/` | Stand-alone data-visualisation experiments; not imported by the app |
 
@@ -39,7 +38,7 @@ Detection Monitor is a three-part system: a FastAPI backend with a background wo
 ## Deployment
 
 - **Local / evaluation:** `docker compose up --build` starts Postgres, Redis, API, worker and the nginx-served frontend. See the README.
-- **Vercel:** `vercel.json` defines three services (backend, frontend, frontend-vue).
+- **Vercel:** `vercel.json` defines two services (backend, frontend).
 - **Images:** `.github/workflows/publish-packages.yml` builds, scans (Trivy) and publishes the API and web images to GHCR on version tags.
 
 See also [SECURITY.md](../SECURITY.md), [risk.md](risk.md), [rules.md](rules.md) and [policy.md](policy.md).

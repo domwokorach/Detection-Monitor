@@ -8,14 +8,18 @@ export default defineConfig({
   resolve: { alias: { '@': path.resolve(__dirname, './src') } },
   server: { host: '0.0.0.0', port: 5173, proxy: { '/api': 'http://localhost:8000' } },
   test: {
+    environment: 'jsdom',
+    setupFiles: ['./src/test/setup.ts'],
+    css: false,
+    testTimeout: 15_000,
+    restoreMocks: true,
     coverage: {
       provider: 'v8',
       include: ['src/**/*.{ts,tsx}'],
       // Vendored shadcn primitives and test files are not first-party logic.
-      exclude: ['src/components/ui/**', 'src/**/*.test.{ts,tsx}'],
-      reporter: ['text-summary', 'json-summary', 'lcov'],
-      // Ratchet: set just under the measured baseline and raised as component tests are added. Target: 90.
-      thresholds: { statements: 6, branches: 4, functions: 3, lines: 6 },
+      exclude: ['src/components/ui/**', 'src/test/**', 'src/**/*.test.{ts,tsx}', 'src/vite-env.d.ts', 'src/types.ts'],
+      reporter: ['text-summary', 'json-summary', 'json', 'lcov', 'html'],
+      thresholds: { statements: 90, branches: 90, functions: 90, lines: 90 },
     },
   },
 })

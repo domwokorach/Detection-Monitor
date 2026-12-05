@@ -26,7 +26,7 @@ export function RiskBadge({ score, showScore = true, bands = 'default' }: { scor
   const m = bands === 'alert' ? ALERT_RISK_META[alertRiskLevel(score)] : RISK_META[riskLevel(score)]
   return (
     <Badge variant="outline" className="gap-1 font-medium tnum" style={{ color: m.color, borderColor: `color-mix(in srgb, ${m.color} 40%, transparent)`, background: `color-mix(in srgb, ${m.color} 12%, transparent)` }}>
-      <span aria-hidden="true" className="text-[8px] leading-none">{m.glyph}</span>{m.label}{showScore && <span className="tech opacity-80">{score}</span>}
+      <span aria-hidden="true" className="text-[8px] leading-none">{m.glyph}</span>{m.label}{showScore && <span className="tech">{score}</span>}
     </Badge>
   )
 }

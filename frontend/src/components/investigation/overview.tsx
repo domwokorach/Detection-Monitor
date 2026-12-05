@@ -71,7 +71,7 @@ export function Overview({ inv, detail, onChanged }: { inv: Investigation; detai
       <div className="mt-4 flex flex-wrap gap-2 border-t pt-3" role="group" aria-label="Investigation actions">
         {lock(<Button size="sm" variant="outline" disabled={locked || busy || detail.assigned_to === user?.id} onClick={() => void run(() => api().reviewAlert(detail.id, { status: detail.status === 'OPEN' ? 'IN_REVIEW' : detail.status, assign_to_me: true }), 'Assigned to you')}><UserCheck data-icon="inline-start" />Assign to me</Button>)}
         {lock(<Button size="sm" variant="outline" disabled={locked || busy} onClick={() => setDlg('note')}><NotebookPen data-icon="inline-start" />Add note</Button>)}
-        {lock(<Button size="sm" variant="outline" disabled={locked || busy} onClick={() => void run(() => api().evidenceReviewed(detail.id), 'Evidence review recorded')}><ClipboardCheck data-icon="inline-start" />Mark evidence reviewed</Button>)}
+        {lock(<Button size="sm" variant="outline" disabled={locked || busy} onClick={() => void run(() => api().evidenceReviewed(detail.id).then(() => true), 'Evidence review recorded')}><ClipboardCheck data-icon="inline-start" />Mark evidence reviewed</Button>)}
         {lock(<Button size="sm" variant="destructive" disabled={locked || busy || detail.status === 'ESCALATED'} onClick={() => setDlg('escalate')}><Siren data-icon="inline-start" />Escalate</Button>)}
         {lock(<Button size="sm" disabled={locked || busy} onClick={() => setDlg('close')}><CheckCheck data-icon="inline-start" />Close investigation</Button>)}
       </div>

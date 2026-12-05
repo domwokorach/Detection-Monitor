@@ -21,13 +21,14 @@ export function UserMenu() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        aria-label={`Account menu for ${user.display_name}`}
         className="group/user flex items-center gap-2.5 rounded-[5px] py-0.5 pr-1.5 pl-0.5 outline-none transition-colors duration-200 hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:bg-muted">
         {avatar}
         <span className="hidden text-left leading-tight sm:block">
           <span className="block text-[13px] font-semibold" style={{ fontFamily: "'Geist Variable', ui-sans-serif, system-ui, sans-serif" }}>{user.display_name}</span>
-          <span className="block text-[11px] text-muted-foreground">{user.email}</span>
+          {' '}<span className="block text-[11px] text-muted-foreground">{user.email}</span>
         </span>
+        {/* Named from its visible text (WCAG 2.5.3 Label in Name) plus this hint. */}
+        {' '}<span className="sr-only">account menu</span>
         <ChevronDown aria-hidden="true" className="size-3.5 text-muted-foreground transition-transform duration-200 group-data-[state=open]/user:rotate-180 motion-reduce:transition-none" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-64 rounded-[5px] p-1.5">
