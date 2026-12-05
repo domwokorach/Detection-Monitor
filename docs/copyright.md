@@ -27,7 +27,7 @@
 
 ## Screenshots
 
-`docs/images/dashboard-overview.png` and `docs/images/login-screen.png` are captures of the running Detection Monitor interface, supplied by the project owner and reproduced **unmodified**. They contain:
+`docs/images/dashboard-overview.png` and `docs/images/login-screen.png` are automated captures (Playwright, Chromium, 1440x900, demo mode, map tiles blocked) of the React application at release 1.0.0, reproduced **unmodified**. They replace earlier captures that showed the removed Vue variant. They contain:
 
 - the application's own interface (holder: Dominic Wokorach Olanya),
 - simulated demo data, which does not describe real people or transactions,
