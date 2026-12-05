@@ -7,7 +7,7 @@
 | Item | Value |
 |---|---|
 | Application name | **Detection Monitor** |
-| Earlier internal names | "Sentinel" (still visible in the Compose project name, API title and `package.json` names) |
+| Earlier internal names | "Sentinel" (renamed throughout; no longer used in the code) |
 | Copyright notice (to be completed) | `Copyright © <year> <copyright holder: requires confirmation>. All rights reserved.` |
 | Repository owner shown in version control | A Git user is configured on the development machine, but this is **not** treated as a statement of legal ownership |
 | Licence | None chosen: see [LICENSE.md](LICENSE.md) |

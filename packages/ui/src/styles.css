@@ -1,0 +1,53 @@
+/* Detection Monitor UI. Import once: import '@domwokorach/detection-monitor-ui/styles.css'.
+   Dark is the default theme. Add class "dm-light" (or data-theme="light") to a container for light mode. */
+:root, .dm-dark {
+  --dm-app: #030B14; --dm-bg: #071426; --dm-card: #0B1E33; --dm-secondary: #10263D;
+  --dm-fg: #F2F7FC; --dm-muted: #8CA2BA; --dm-border: #1B344D;
+  --dm-primary: #65B9EE; --dm-primary-fg: #030B14; --dm-ice: #BFE8FF;
+  --dm-ok: #28B99D; --dm-danger: #E85D68; --dm-warn: #D9AA56; --dm-info: #8DD4FA;
+  --dm-radius: 5px;
+  --dm-font: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --dm-font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, monospace;
+}
+.dm-light, [data-theme="light"] {
+  --dm-app: #F4F8FC; --dm-bg: #FFFFFF; --dm-card: #FFFFFF; --dm-secondary: #EAF2F9;
+  --dm-fg: #0A1B2E; --dm-muted: #4B6580; --dm-border: #D3E0EC;
+  --dm-primary: #1769A8; --dm-primary-fg: #FFFFFF; --dm-ice: #0F4C7E;
+  --dm-ok: #11806B; --dm-danger: #B8323F; --dm-warn: #8A6410; --dm-info: #1769A8;
+}
+
+.dm-badge, .dm-card, .dm-empty, .dm-loading, .dm-switch { font-family: var(--dm-font); box-sizing: border-box; }
+.dm-mono { font-family: var(--dm-font-mono); font-variant-numeric: tabular-nums; opacity: .8; }
+
+.dm-badge { --dm-tone: var(--dm-muted); display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; font-size: 11px; font-weight: 500; line-height: 1.4;
+  border: 1px solid color-mix(in srgb, var(--dm-tone) 40%, transparent); border-radius: var(--dm-radius); color: var(--dm-tone); background: color-mix(in srgb, var(--dm-tone) 12%, transparent); }
+.dm-badge-glyph { font-size: 8px; line-height: 1; }
+.dm-status-info { --dm-tone: var(--dm-info); } .dm-status-active { --dm-tone: var(--dm-primary); } .dm-status-danger { --dm-tone: var(--dm-danger); }
+.dm-status-neutral { --dm-tone: var(--dm-muted); } .dm-status-ok { --dm-tone: var(--dm-ok); } .dm-status-warn { --dm-tone: var(--dm-warn); }
+
+.dm-card { display: flex; flex-direction: column; gap: 10px; padding: 14px; color: var(--dm-fg); background: var(--dm-card); border: 1px solid var(--dm-border); border-radius: var(--dm-radius); text-align: left; font-size: inherit; }
+.dm-interactive { cursor: pointer; width: 100%; }
+.dm-interactive:hover { border-color: color-mix(in srgb, var(--dm-primary) 45%, var(--dm-border)); }
+.dm-interactive:focus-visible, .dm-switch:focus-visible { outline: 2px solid var(--dm-primary); outline-offset: 2px; }
+.dm-kpi-label { font-size: 11px; font-weight: 500; color: var(--dm-muted); }
+.dm-kpi-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
+.dm-kpi-value { font-size: 26px; font-weight: 600; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.dm-kpi-change { font-size: 10px; color: var(--dm-muted); font-variant-numeric: tabular-nums; }
+.dm-good { color: var(--dm-ok); } .dm-bad { color: var(--dm-danger); }
+.dm-spark { color: var(--dm-primary); flex-shrink: 0; }
+.dm-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.dm-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 48px 24px; text-align: center; color: var(--dm-fg); }
+.dm-empty-icon { display: grid; place-items: center; width: 40px; height: 40px; color: var(--dm-primary); background: var(--dm-secondary); border: 1px solid var(--dm-border); border-radius: var(--dm-radius); }
+.dm-empty-title { margin: 0; font-size: 13px; font-weight: 600; }
+.dm-empty-body { margin: 0; max-width: 24rem; font-size: 12px; color: var(--dm-muted); }
+
+.dm-loading { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--dm-muted); }
+.dm-spinner { width: 14px; height: 14px; border: 2px solid var(--dm-border); border-top-color: var(--dm-primary); border-radius: 50%; animation: dm-spin .8s linear infinite; }
+@keyframes dm-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .dm-spinner { animation-duration: 3s; } .dm-switch, .dm-switch-thumb { transition: none !important; } }
+
+.dm-switch { position: relative; width: 52px; height: 26px; padding: 0; border: 1px solid var(--dm-border); border-radius: 999px; background: var(--dm-secondary); cursor: pointer; transition: background-color .2s, border-color .2s; }
+.dm-switch[aria-checked="true"] { border-color: color-mix(in srgb, var(--dm-primary) 50%, transparent); background: var(--dm-card); }
+.dm-switch-thumb { position: absolute; top: 2px; left: 3px; display: grid; place-items: center; width: 20px; height: 20px; font-size: 12px; border-radius: 50%; color: #B35F12; background: #fff; transition: transform .2s; }
+.dm-switch[aria-checked="true"] .dm-switch-thumb { transform: translateX(24px); color: var(--dm-primary-fg); background: var(--dm-primary); }

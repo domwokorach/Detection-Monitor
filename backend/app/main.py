@@ -43,7 +43,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="Sentinel | Transaction Monitoring API", version="1.0.0", lifespan=lifespan)
+app = FastAPI(title="Detection Monitor | Transaction Monitoring API", version="1.0.0", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=[settings.cors_origin],
                    allow_credentials=True, allow_methods=["*"], allow_headers=["*"],
                    expose_headers=["Content-Disposition", "X-Export-Generated-At", "X-Export-Rows", "X-Export-Filters"])
