@@ -47,7 +47,12 @@
     "tw-animate-css": "^1.4.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.2",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
     "@types/d3": "^7.4.3",
     "@types/geojson": "^7946.0.16",
     "@types/node": "^26.6.6",
@@ -57,6 +62,8 @@
     "@types/topojson-specification": "^1.0.5",
     "@vitejs/plugin-react": "^4.3.0",
     "@vitest/coverage-v8": "^5.1.2",
+    "jsdom": "^31.0.1",
+    "msw": "^2.15.0",
     "typescript": "~5.7.3",
     "vite": "^6.0.0",
     "vitest": "^5.1.2"
