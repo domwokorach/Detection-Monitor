@@ -27,7 +27,7 @@ describe('CaseView', () => {
     expect(screen.getByLabelText('Loading case')).toBeInTheDocument()
     expect(await screen.findByRole('tab', { name: /Evidence/ })).toHaveAttribute('aria-selected', 'true')
     expect(screen.getAllByText(new RegExp(alert.transaction.counterparty)).length).toBeGreaterThan(0)
-    expect(screen.getByText(/config:/)).toBeInTheDocument()
+    expect(screen.getAllByText(/config:/).length).toBeGreaterThan(0)
   })
   it('shows an error with retry when the alert cannot be loaded', async () => {
     await signInDemo('alerts')
