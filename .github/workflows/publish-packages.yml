@@ -104,7 +104,7 @@ jobs:
 
       - name: Image tags and labels
         id: meta
-        uses: docker/metadata-action@v5
+        uses: docker/metadata-action@v6
         with:
           images: ${{ env.IMAGE }}
           # Tag push: 1.2.3, 1.2, 1 and latest -- but only for stable (non-prerelease) versions.
