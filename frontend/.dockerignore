@@ -4,3 +4,6 @@ dist
 .env.*
 *.tsbuildinfo
 .git
+coverage
+playwright-report
+test-results
