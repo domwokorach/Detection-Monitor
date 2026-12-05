@@ -38,6 +38,16 @@ describe('focus returns to the element that opened a dialog, sheet or alert dial
     await user.click(opener); await screen.findByRole('dialog'); await user.keyboard('{Escape}')
     await waitFor(() => expect(called).toBe(1)); expect(opener).not.toHaveFocus()
   })
+  it('uses the control that was pressed when the browser (Safari) did not focus it', async () => {
+    const user = userEvent.setup()
+    render(<Harness kind="dialog" />)
+    const opener = screen.getByRole('button', { name: 'opener' })
+    // Safari does not focus a clicked button, so activeElement stays <body>.
+    opener.addEventListener('focus', () => opener.blur(), { once: true })
+    await user.click(opener); await screen.findByRole('dialog'); await user.keyboard('{Escape}')
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+    await waitFor(() => expect(opener).toHaveFocus())
+  })
   it('falls back to Radix behaviour when nothing had focus, and ignores an opener that has been removed', async () => {
     const event = new Event('x', { cancelable: true }); let Hook!: (e: Event) => void
     function Probe() { Hook = useReturnFocus<Event>(); return null }
