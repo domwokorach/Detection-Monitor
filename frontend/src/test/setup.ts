@@ -1,6 +1,7 @@
 import '@testing-library/jest-dom/vitest'
 import { afterAll, afterEach, beforeAll, vi } from 'vitest'
 import { cleanup, configure } from '@testing-library/react'
+import { logout } from '@/store/app'
 import { server } from './server'
 
 // The in-memory demo backend simulates 150-400 ms of latency per call.
@@ -24,5 +25,6 @@ Element.prototype.hasPointerCapture = () => false
 Element.prototype.releasePointerCapture = () => {}
 
 beforeAll(() => server.listen({ onUnhandledRequest: 'error' }))
-afterEach(() => { cleanup(); server.resetHandlers(); sessionStorage.clear(); localStorage.clear() })
+// logout() also stops the store's polling timer, so one test's session can never refresh another's state.
+afterEach(() => { cleanup(); logout(); server.resetHandlers(); sessionStorage.clear(); localStorage.clear() })
 afterAll(() => server.close())
