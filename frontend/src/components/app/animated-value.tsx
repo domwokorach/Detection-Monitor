@@ -22,5 +22,6 @@ export function useCountUp(value: number, duration = 0.65) {
 
 export function AnimatedValue({ value, format, className }: { value: number; format: (n: number) => string; className?: string }) {
   const { shown } = useCountUp(value)
-  return <span className={className} aria-label={format(value)}><span aria-hidden="true" className="tech tabular-nums">{format(shown)}</span></span>
+  // The settled value is exposed as text (aria-label is not allowed on a generic span); the animating digits are hidden from assistive tech.
+  return <span className={className}><span className="sr-only">{format(value)}</span><span aria-hidden="true" className="tech tabular-nums">{format(shown)}</span></span>
 }

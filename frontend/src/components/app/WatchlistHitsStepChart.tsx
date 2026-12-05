@@ -46,7 +46,7 @@ const clock = (d: Date) => new Intl.DateTimeFormat('en-GB', { hour: '2-digit', m
 function Kpi({ label, value, icon: Icon, tone, index }: { label: string; value: number; icon: LucideIcon; tone: string; index: number }) {
   return (
     <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, delay: index * 0.05 }}>
-      <Card className="dash-card gap-0 p-3.5 ring-0" aria-label={`${label}: ${value}`}>
+      <Card className="dash-card gap-0 p-3.5 ring-0" role="group" aria-label={label}>
         <div className="flex items-center gap-2 text-[11px] font-medium text-muted-foreground">
           <span className="grid size-6 place-items-center rounded-[5px] border bg-secondary" style={{ color: tone }}><Icon className="size-[13px]" strokeWidth={1.75} aria-hidden="true" /></span>{label}
         </div>

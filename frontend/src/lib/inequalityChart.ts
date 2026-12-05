@@ -67,7 +67,7 @@ export function createInequalityChart(host: HTMLElement, rows: Row[], opts: Opts
   svg.append('text').attr('x', (W + M.l - M.r) / 2).attr('y', H - 10).attr('text-anchor', 'middle').attr('fill', '#8CA2BA').attr('font-size', 11).text('City population (logarithmic scale)')
   svg.append('text').attr('transform', `translate(16 ${(H - M.b + M.t) / 2}) rotate(-90)`).attr('text-anchor', 'middle').attr('fill', '#8CA2BA').attr('font-size', 11).text('Earnings inequality · P90 ÷ P10 hourly pay')
 
-  const tip = d3.select(host).append('div').attr('role', 'tooltip').style('position', 'absolute').style('pointer-events', 'none').style('opacity', 0).style('z-index', '5')
+  const tip = d3.select(host).append('div').attr('role', 'tooltip').attr('aria-hidden', 'true').style('position', 'absolute').style('pointer-events', 'none').style('opacity', 0).style('z-index', '5')
     .style('background', '#10263D').style('border', '1px solid #1B344D').style('border-radius', '5px').style('padding', '8px 10px').style('font-size', '11px').style('color', '#F2F7FC').style('min-width', '200px').style('box-shadow', '0 8px 24px rgba(0,0,0,.4)')
 
   const groups = plot.selectAll<SVGGElement, string>('g.city').data(plotted, d => d).join('g').attr('class', 'city').attr('tabindex', 0).attr('role', 'button').style('cursor', 'pointer').style('outline', 'none')
@@ -92,11 +92,11 @@ export function createInequalityChart(host: HTMLElement, rows: Row[], opts: Opts
   const showTip = (c: string, ev?: Event) => {
     const el = (ev?.currentTarget ?? null) as Element | null, hb = host.getBoundingClientRect(), cb = el?.getBoundingClientRect()
     if (!cb) return
-    tip.html(tipHtml(c))
+    tip.html(tipHtml(c)).attr('aria-hidden', null)
     const left = Math.min(cb.left - hb.left + cb.width + 8, hb.width - 250), top = Math.max(4, cb.top - hb.top - 10)
     tip.style('left', `${left}px`).style('top', `${top}px`).transition().duration(D(150)).style('opacity', 1)
   }
-  const hideTip = () => tip.transition().duration(D(150)).style('opacity', 0)
+  const hideTip = () => tip.attr('aria-hidden', 'true').transition().duration(D(150)).style('opacity', 0)
   groups.on('pointerenter focus', function (ev, c) { showTip(c, ev) }).on('pointerleave blur', hideTip)
     .on('click', (_, c) => api.select(selected === c ? null : c)).on('keydown', (ev: KeyboardEvent, c) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); api.select(selected === c ? null : c) } })
     .attr('aria-label', c => `${c}, ${by(c, years[0]).nation}`)

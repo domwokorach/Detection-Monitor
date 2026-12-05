@@ -1,4 +1,4 @@
-import { act, render, screen, within } from '@testing-library/react'
+import { act, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { ArrowLeftRight } from 'lucide-react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -17,8 +17,8 @@ describe('KpiCard', () => {
   it('shows the value, the change against the previous period and is operable as a button', async () => {
     const k = kpi()
     render(<KpiCard kpi={k} compare="vs previous 7 days" index={0} />)
-    const card = screen.getByRole('button', { name: 'Total Alerts: 42. Open details' })
-    expect(await screen.findByText('42')).toBeInTheDocument(); expect(screen.getByText('12.3%')).toHaveClass('text-ok'); expect(card).toHaveTextContent('vs previous 7 days')
+    const card = screen.getByRole('button', { name: /^Total Alerts/ })
+    expect(await screen.findByText('42', { selector: '.tnum' })).toBeInTheDocument(); expect(screen.getByText('12.3%')).toHaveClass('text-ok'); expect(card).toHaveTextContent('vs previous 7 days')
     await userEvent.click(card); card.focus(); await userEvent.keyboard('{Enter}'); await userEvent.keyboard(' '); await userEvent.keyboard('a')
     expect(k.onOpen).toHaveBeenCalledTimes(3)
   })
@@ -64,8 +64,8 @@ describe('StatusChart', () => {
 describe('AnimatedValue and useCountUp', () => {
   it('eases to the value, exposing the final formatted value to assistive tech', async () => {
     render(<AnimatedValue value={1200} format={n => `£${Math.round(n)}`} className="x" />)
-    expect(screen.getByLabelText('£1200')).toBeInTheDocument()
-    expect(await screen.findByText('£1200')).toBeInTheDocument()
+    expect(screen.getByText('£1200', { selector: '.sr-only' })).toBeInTheDocument()
+    await waitFor(() => expect(screen.getByText('£1200', { selector: '[aria-hidden=true]' })).toBeInTheDocument())
   })
   it('pulses "changed" when the value changes after the first render', async () => {
     vi.useFakeTimers()

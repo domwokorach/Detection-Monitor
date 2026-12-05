@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { AlertSheet } from '@/components/app/alert-sheet'
 import { EmptyState, ErrorState, Mono, PageHeader, RiskBadge, StatusBadge } from '@/components/app/common'
 import { MerchantLogo } from '@/components/app/merchant-logo'
@@ -69,7 +69,8 @@ export default function Alerts() {
       </div>
       <Tabs value={filter} onValueChange={v => setFilter(v as Filter)}>
         <TabsList className="mb-3 h-auto flex-wrap">{tabs.map(([v, l]) => <TabsTrigger key={v} value={v}>{l}<span className="ml-1 rounded-full bg-muted px-1.5 text-[10px] tnum">{counts[v]}</span></TabsTrigger>)}</TabsList>
-      </Tabs>
+        {/* The active tab's panel must exist so the tab's aria-controls resolves; its contents are the same table for every filter. */}
+        <TabsContent value={filter} className="mt-0">
       <Card className="dash-card p-2">
         {loading ? <div className="space-y-2 p-1" aria-busy="true">{Array.from({ length: 7 }, (_, i) => <Skeleton key={i} className="h-9" />)}</div>
           : !shown.length ? <EmptyState icon={BellOff} title="No alerts here" body="Nothing in this view. Switch filters or check back after new transactions are screened." />
@@ -90,6 +91,8 @@ export default function Alerts() {
                 </motion.tr>) })}</TableBody>
             </Table>)}
       </Card>
+        </TabsContent>
+      </Tabs>
       <AlertSheet alertId={open} onClose={() => setOpen(null)} />
     </div>
   )

@@ -18,7 +18,7 @@ describe('Command centre', () => {
   })
   it('shows six KPI cards, the connection status and every dashboard section', async () => {
     await mount()
-    for (const l of ['Total Alerts', 'High Risk Alerts', 'Active Investigations', 'Suspicious Activity Reports', 'Monitored Transactions', 'Avg. Risk Score']) expect(await screen.findByRole('button', { name: new RegExp(`^${l}:`) })).toBeInTheDocument()
+    for (const l of ['Total Alerts', 'High Risk Alerts', 'Active Investigations', 'Suspicious Activity Reports', 'Monitored Transactions', 'Avg. Risk Score']) expect(await screen.findByRole('button', { name: new RegExp(`^${l}`) })).toBeInTheDocument()
     expect(screen.getAllByText(/Live|Reconnecting/).length).toBeGreaterThan(0)
     for (const t of ['UK Risk Map', 'Alerts by Risk Level', 'Alerts Over Time', 'Top Risk Locations', 'Recent Alerts', 'Fraud Activity Trends', 'Investigation Status', 'Fraud Pattern Heatmap', 'Compliance Status']) expect(screen.getByText(t)).toBeInTheDocument()
     expect(screen.getAllByText(/vs previous 7 days|No prior-period baseline/).length).toBeGreaterThan(0)
@@ -27,7 +27,7 @@ describe('Command centre', () => {
     const user = userEvent.setup()
     await mount()
     for (const [label, page] of [['Total Alerts', 'alerts'], ['High Risk Alerts', 'alerts'], ['Active Investigations', 'cases'], ['Suspicious Activity Reports', 'investigations'], ['Monitored Transactions', 'transactions'], ['Avg. Risk Score', 'rules']] as const) {
-      await user.click(await screen.findByRole('button', { name: new RegExp(`^${label}:`) })); expect(getState().page).toBe(page)
+      await user.click(await screen.findByRole('button', { name: new RegExp(`^${label}`) })); expect(getState().page).toBe(page)
     }
   })
   it('lists recent open alerts and opens one by click and keyboard', async () => {

@@ -31,10 +31,10 @@ function Kpi({ t, i }: { t: Tile; i: number }) {
   const { shown, changed } = useCountUp(t.value)
   const good = t.change != null && t.change <= 0
   return (
-    <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.22, delay: i * 0.04 }}
+    <motion.div role="group" aria-label={t.label} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.22, delay: i * 0.04 }}
       className={cn('dash-card p-3 transition-[border-color,box-shadow] duration-300', changed && 'border-ice/60 shadow-[0_0_0_1px_color-mix(in_srgb,var(--ice)_35%,transparent)]')}>
       <div className="flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground"><t.icon className="size-3.5" style={{ color: t.tone }} aria-hidden="true" />{t.label}</div>
-      <p className="tech mt-2 text-[24px] leading-none font-semibold tabular-nums" aria-label={`${t.label}: ${t.format(t.value)}`}><span aria-hidden="true">{t.format(shown)}</span></p>
+      <p className="tech mt-2 text-[24px] leading-none font-semibold tabular-nums"><span className="sr-only">{t.format(t.value)}</span><span aria-hidden="true">{t.format(shown)}</span></p>
       <div className="mt-2 flex h-6 items-end justify-between gap-2 text-[10px] text-subtle">
         {t.change !== undefined ? (t.change === null ? <span>No prior baseline</span> : <span className={cn('flex items-center gap-0.5 tnum', good ? 'text-ok' : 'text-sev-crit')}>{t.change >= 0 ? <ArrowUpRight className="size-3" /> : <ArrowDownRight className="size-3" />}{Math.abs(t.change).toFixed(1)}%<span className="text-subtle"> vs prior</span></span>) : <span className="truncate">{t.note}</span>}
         {t.spark && <ChartContainer config={{ v: { label: t.label, color: t.tone } }} className="aspect-auto h-6 w-16 shrink-0"><LineChart data={t.spark.map(v => ({ v }))} margin={{ top: 2, bottom: 2, left: 1, right: 1 }}><YAxis hide domain={['dataMin', 'dataMax']} /><Line dataKey="v" type="monotone" stroke="var(--color-v)" strokeWidth={1.5} dot={false} animationDuration={500} /></LineChart></ChartContainer>}

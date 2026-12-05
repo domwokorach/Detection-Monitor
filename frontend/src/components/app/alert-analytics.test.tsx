@@ -15,16 +15,16 @@ describe('AlertAnalytics', () => {
   it('shows six KPI tiles and four charts for the alerts in view', async () => {
     await signInDemo('alerts')
     renderWithProviders(<AlertAnalytics alerts={getState().alerts} loading={false} />)
-    for (const l of ['Total Alerts', 'High-Risk Alerts', 'Critical Alerts', 'Suspected Exposure', 'Confirmed Fraud', 'Pending Investigations']) expect(await screen.findByLabelText(new RegExp(`^${l}:`))).toBeInTheDocument()
+    for (const l of ['Total Alerts', 'High-Risk Alerts', 'Critical Alerts', 'Suspected Exposure', 'Confirmed Fraud', 'Pending Investigations']) expect(await screen.findByRole('group', { name: l })).toBeInTheDocument()
     expect(screen.getAllByText(/Alert Activity|Financial Exposure|Risk Distribution|Alert Processing/)).toHaveLength(4)
     expect(screen.getByText('Score 85 and above')).toBeInTheDocument(); expect(screen.getByText('Awaiting analyst review')).toBeInTheDocument()
-    expect(screen.getByLabelText(/^Pending Investigations: \d+/)).toBeInTheDocument()
+    expect(screen.getByRole('group', { name: 'Pending Investigations' })).toHaveTextContent(/\d+/)
   })
   it('recalculates when the period changes', async () => {
     const user = userEvent.setup()
     await signInDemo('alerts')
     renderWithProviders(<AlertAnalytics alerts={getState().alerts} loading={false} />)
-    const total = () => screen.getByLabelText(/^Total Alerts:/).getAttribute('aria-label')
+    const total = () => screen.getByRole('group', { name: 'Total Alerts' }).textContent
     const day = total()
     await user.click(screen.getByRole('radio', { name: '7D' })); expect(screen.getByRole('radio', { name: '7D' })).toBeChecked()
     expect(total()).not.toBe(undefined); void day

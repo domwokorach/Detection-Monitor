@@ -27,8 +27,8 @@ describe('WatchlistHitsStepChart', () => {
   it('shows the KPIs, link status and the latest hits from the API', async () => {
     server.use(http.get('/api/watchlist/hits', () => HttpResponse.json(hits())), stream())
     signInLive(); renderWithProviders(<WatchlistHitsStepChart />)
-    expect(await screen.findByLabelText('Total Hits: 5')).toBeInTheDocument(); expect(screen.getByLabelText('High-Risk Hits: 3')).toBeInTheDocument()
-    expect(screen.getByLabelText('Unreviewed Matches: 4')).toBeInTheDocument(); expect(screen.getByLabelText('Escalated Matches: 1')).toBeInTheDocument()
+    expect(await screen.findByRole('group', { name: 'Total Hits' })).toHaveTextContent('5'); expect(screen.getByRole('group', { name: 'High-Risk Hits' })).toHaveTextContent('3')
+    expect(screen.getByRole('group', { name: 'Unreviewed Matches' })).toHaveTextContent('4'); expect(screen.getByRole('group', { name: 'Escalated Matches' })).toHaveTextContent('1')
     expect(await screen.findByText(/Live|Polling|Connecting/, { selector: 'span.inline-flex' })).toBeInTheDocument()
     expect(screen.getByText('Latest hits')).toBeInTheDocument(); expect(screen.getByText(/Shell Co 1/)).toBeInTheDocument(); expect(screen.getByText('No alert raised')).toBeInTheDocument()
     expect(screen.getByRole('group', { name: 'Series' })).toBeInTheDocument()
@@ -74,13 +74,13 @@ describe('WatchlistHitsStepChart', () => {
     server.use(http.get('/api/watchlist/hits', () => (++n < 2 ? HttpResponse.json({ detail: 'down' }, { status: 500 }) : HttpResponse.json(hits()))), stream())
     signInLive(); renderWithProviders(<WatchlistHitsStepChart />)
     await userEvent.click(await screen.findByRole('button', { name: /Retry/ }))
-    expect(await screen.findByLabelText('Total Hits: 5', {}, { timeout: 5000 })).toBeInTheDocument()
+    expect(await screen.findByRole('group', { name: 'Total Hits' }, { timeout: 5000 })).toHaveTextContent('5')
   })
   it('keeps the last good data and warns when the connection is lost', async () => {
     let n = 0
     server.use(http.get('/api/watchlist/hits', () => (++n === 1 ? HttpResponse.json(hits()) : HttpResponse.json({ bad: true }))), stream())
     signInLive(); const { qc } = renderWithProviders(<WatchlistHitsStepChart />)
-    await screen.findByLabelText('Total Hits: 5')
+    await screen.findByRole('group', { name: 'Total Hits' })
     await act(async () => { await qc.refetchQueries({ queryKey: ['watchlist'] }) })
     expect(await screen.findByRole('alert')).toHaveTextContent('Connection lost')
     await userEvent.click(within(screen.getByRole('alert')).getByRole('button', { name: 'Retry' }))

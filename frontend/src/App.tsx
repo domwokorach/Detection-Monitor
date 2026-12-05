@@ -35,7 +35,7 @@ export default function App() {
           <SidebarProvider>
             <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground">Skip to content</a>
             <AppSidebar />
-            <SidebarInset>
+            <SidebarInset className="min-w-0">
               <Topbar />
               {demo && <div className="flex items-center justify-center gap-2 border-b border-sev-med/20 bg-sev-med/10 px-4 py-1 text-[11px] text-sev-med" role="status"><FlaskConical className="size-3" aria-hidden="true" /><strong>Demo data</strong> — simulated, stored in memory only.<button className="underline underline-offset-2 hover:text-foreground" onClick={logout}>Exit demo</button></div>}
               <main id="main" tabIndex={-1} className="mx-auto w-full max-w-[1600px] flex-1 p-4 outline-none lg:p-5">
